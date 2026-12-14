@@ -29,7 +29,7 @@
     <string name="history_error">Unable to load local history.</string>
     <string name="no_history">No observations yet.</string>
     <string name="referral">For serious or spreading outbreaks, confirm with your local extension officer.</string>
-    <string name="draft_catalogue">Draft catalogue • Problem names are examples for expert review, not diagnoses.</string>
+    <string name="draft_catalogue">Educational draft • Source-linked guides; local agronomist review pending. Not a diagnosis.</string>
     <string name="no_treatments">No approved prescriptions are available. Chemical advice is withheld until expert verification.</string>
     <string name="data_local">Data stays on this device. Photos are previewed only and are not uploaded or retained.</string>
     <string name="unconfirmed">Unconfirmed observation</string>
@@ -43,12 +43,12 @@
     <string name="back_short">Back</string>
     <string name="offline_label">OFFLINE PREVIEW</string>
     <string name="doctor_description">Photograph a plant and record symptoms</string>
-    <string name="handbook_description">Browse crop guides and the draft problem index</string>
+    <string name="handbook_description">Browse offline crop education and observation guides</string>
     <string name="history_description">Review observations saved on this phone</string>
     <string name="language_description">Language and accessibility options</string>
     <string name="current_language">Current language</string>
     <string name="select_doctor_crop">Select the crop you want to inspect.</string>
-    <string name="select_handbook_crop">Explore a crop and its draft problem catalogue.</string>
+    <string name="select_handbook_crop">Explore crop problems and source-linked educational guides.</string>
     <string name="crop_entries">%1$d draft problem entries</string>
     <string name="field_notes_title">Field observation guide</string>
     <string name="field_notes_description">Prepare a clear record to discuss with an extension officer.</string>
@@ -95,4 +95,10 @@
     <string name="q_tomato_lower">Are the lower tomato leaves visibly affected?</string>
     <string name="q_bean_pods">Can you see marks or damage on the bean pods?</string>
     <string name="q_bean_pattern">Can you see an uneven light and dark pattern on the bean leaves?</string>
+    <string name="education_draft">Educational information only — not independently reviewed by a Zimbabwean agronomist.</string>
+    <string name="education_signs">Possible signs to look for</string>
+    <string name="education_observe">What to record in the field</string>
+    <string name="education_prevention">Prevention topics to discuss with extension staff</string>
+    <string name="education_source">Reference source (available to copy)</string>
+    <string name="education_local_limit">References may describe conditions outside Zimbabwe. Confirm the problem and locally suitable management before acting. No treatment rates or prescriptions are authorized.</string>
 </resources>

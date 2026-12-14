@@ -73,3 +73,6 @@ See [Tomato Doctor research](docs/stage12-tomato.md). Author-source PlantVillage
 
 ## Stage 12B: tomato research evaluation and Android compatibility
 See [tomato evaluation](docs/stage12b-tomato-evaluation.md). The source benchmark completed; the debug bench accepts its exact ordered contract and displays scores while withholding every diagnostic prediction. No bundled weights or field approval.
+
+## Stage 13: offline Farmer's Handbook education
+See [Stage 13 handbook](docs/stage13-handbook.md). Twenty source-linked educational drafts for five crops, observation prompts, prevention discussion topics and offline references. Separate from unverified treatment records; no agronomist approval or chemical prescription.

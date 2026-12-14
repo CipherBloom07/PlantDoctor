@@ -224,9 +224,20 @@ class MainActivity : ComponentActivity() {
     private fun problemDetails(crop: Crop, problem: String) {
         screen("problem", R.string.problem_details) { handbook(crop) }
         text(crop.name, 14, true); text(problem, 25, true)
-        text(getString(R.string.problem_pending), 16)
-        listOf(R.string.confirm_section, R.string.spread_section, R.string.control_section, R.string.prevention_section).forEach {
-            text(getString(it), 18, true); text(getString(R.string.review_pending), 14)
+        text(getString(R.string.education_draft), 15, true)
+        val entry=Handbook.find(this,crop.id,problem)
+        if(entry==null) {
+            text(getString(R.string.problem_pending),16)
+            text(getString(R.string.review_pending),14)
+        } else {
+            text(entry.kind,16,true)
+            text(getString(R.string.education_signs),18,true);text(entry.signs)
+            text(getString(R.string.spread_section),18,true);text(entry.explanation)
+            text(getString(R.string.education_observe),18,true);text(entry.observation)
+            text(getString(R.string.education_prevention),18,true);text(entry.prevention)
+            text(getString(R.string.education_source),18,true);text(entry.sourceTitle,14)
+            add(label(entry.sourceUrl,13,false,muted).apply { setTextIsSelectable(true) })
+            text(getString(R.string.education_local_limit),14)
         }
         text(getString(R.string.no_treatments), 15); text(getString(R.string.referral), 15)
         button(R.string.doctor) { observe(crop) }
