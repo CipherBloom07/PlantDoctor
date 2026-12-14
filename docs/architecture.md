@@ -1,6 +1,6 @@
 # Architecture and Phase 0 decisions
 
-Working product: FarmHandy; repository PlantDoctor. Intended users: Zimbabwe smallholders, irrigation farmers, extension officers and administrators. Native Kotlin selected for API 21 and constrained devices; lightweight Views, Room and future TFLite/WorkManager. FastAPI + PostgreSQL chosen for optional backend; not provisioned. No secrets or external services needed for the first prototype.
+Product name: MundaWise; repository PlantDoctor. Intended users: Zimbabwe smallholders, irrigation farmers, extension officers and administrators. Native Kotlin selected for API 21 and constrained devices; lightweight Views, Room and future TFLite/WorkManager. FastAPI + PostgreSQL chosen for optional backend; not provisioned. No secrets or external services needed for the first prototype.
 
 ## MVP target
 Maize, tomato, beans; English and Shona, reviewed by native speakers; recorded audio; offline diagnosis with unknown rejection; reviewed handbook/prescription; signed pack exchange and APK sharing. Draft sample catalogue includes five crops, twenty candidate problems. Do not deploy as a farmer-facing product until gates are met.

@@ -1,4 +1,6 @@
-# FarmHandy | PlantDoctor
+# MundaWise
+
+Repository: PlantDoctor (unchanged). Previously named FarmHandy. Android application ID and existing local database are retained for compatibility.
 
 Offline-first Android farmer handbook and plant health assistant for Zimbabwe.
 

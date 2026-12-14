@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">FarmHandy</string>
+    <string name="app_name">MundaWise</string>
     <string name="subtitle">Your offline farm companion</string>
     <string name="prototype">DEVELOPMENT PREVIEW • Content not verified for field use</string>
     <string name="doctor">Plant Doctor</string>
