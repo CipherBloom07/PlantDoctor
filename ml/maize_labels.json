@@ -1,0 +1,24 @@
+{
+  "status": "DRAFT_RESEARCH_TAXONOMY",
+  "labels": [
+    "maize_healthy",
+    "maize_streak_virus",
+    "maize_fall_armyworm_damage",
+    "maize_leaf_blight_unspecified",
+    "maize_northern_leaf_blight",
+    "maize_leaf_spot_unspecified",
+    "maize_nitrogen_deficiency_visual",
+    "maize_phosphorus_deficiency_visual",
+    "maize_potassium_deficiency_visual",
+    "maize_magnesium_deficiency_visual",
+    "maize_lethal_necrosis",
+    "maize_unknown",
+    "non_plant"
+  ],
+  "notes": {
+    "maize_leaf_blight_unspecified": "Do not relabel as northern leaf blight unless the source or expert diagnosis identifies Exserohilum turcicum.",
+    "maize_nitrogen_deficiency_visual": "Visual symptom label only; requires field or laboratory agronomic confirmation before treatment advice.",
+    "maize_unknown": "Abstention/rejection class; not yet supported by representative negative data.",
+    "non_plant": "Requires realistic field negatives, not only unrelated curated benchmark images."
+  }
+}

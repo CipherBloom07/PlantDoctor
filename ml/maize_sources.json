@@ -1,0 +1,49 @@
+{
+  "sources": [
+    {
+      "key": "makerere_maize",
+      "name": "Makerere University Maize Image Dataset",
+      "persistent_id": "doi:10.7910/DVN/LPGHKK",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LPGHKK",
+      "classes": ["maize_healthy", "maize_streak_virus", "maize_leaf_blight_unspecified"],
+      "status": "DISCOVERABLE_NOT_DOWNLOADED",
+      "limitations": ["Maize Leaf Blight is not automatically Northern Leaf Blight", "Uganda source; not Zimbabwe field test"]
+    },
+    {
+      "key": "karaagro_maize",
+      "name": "The KaraAgro AI Maize Dataset",
+      "persistent_id": "doi:10.7910/DVN/CXUMDS",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/CXUMDS",
+      "classes": ["maize_healthy", "maize_fall_armyworm_damage", "maize_streak_virus"],
+      "status": "DISCOVERABLE_NOT_DOWNLOADED",
+      "limitations": ["Large multi-file collection; select individual archives", "Ghana source; not Zimbabwe field test", "Inspect image and annotation provenance before review approval"]
+    },
+    {
+      "key": "fieldmaizeleaf8",
+      "name": "FieldMaizeLeaf-8",
+      "persistent_id": "doi:10.5281/zenodo.22162541",
+      "license": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://zenodo.org/records/22162541",
+      "reported_images": 3975,
+      "reported_archive_bytes": 28346784154,
+      "classes": ["maize_healthy", "maize_fall_armyworm_damage", "maize_leaf_spot_unspecified", "maize_northern_leaf_blight", "maize_nitrogen_deficiency_visual", "maize_phosphorus_deficiency_visual", "maize_potassium_deficiency_visual", "maize_magnesium_deficiency_visual"],
+      "status": "CANDIDATE_LARGE_ARCHIVE_NOT_DOWNLOADED",
+      "limitations": ["26.4 GB archive", "One Bangladesh site, one season, one smartphone model", "Nutrient classes were visually labelled and not confirmed by soil or leaf-tissue analysis", "Do not use as Zimbabwe test set"]
+    },
+    {
+      "key": "tari_ewa_belt_maize",
+      "name": "TARI EWA-BELT maize pathogen image dataset",
+      "persistent_id": "doi:10.5281/zenodo.17085836",
+      "license": "COPYRIGHT_PERMISSION_REQUIRED",
+      "source_url": "https://zenodo.org/records/17085836",
+      "classes": ["maize_healthy", "maize_streak_virus", "maize_lethal_necrosis", "maize_northern_leaf_blight"],
+      "status": "DO_NOT_DOWNLOAD_UNTIL_RIGHTS_CLEARED",
+      "limitations": ["Record states Copyright (C) 2025 TARI; no reuse licence verified", "Exserohilum turcicum is identified; obtain permission before reuse"]
+    }
+  ]
+}

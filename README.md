@@ -52,3 +52,6 @@ See [four-output reliability research](docs/stage9-reliability.md). Trains a sou
 
 ## Stage 10: reliability results and Android research parity
 See [Stage 10 evaluation](docs/stage10-evaluation.md). Debug research supports both pilot manifests and the validation-frozen abstention rule. The four-output experiment failed to meet exploratory validation criteria; its policy is disabled. The normal app still does not perform AI diagnoses.
+
+## Stage 11: Maize Doctor data foundation
+See [Maize Doctor dataset and training workflow](docs/stage11-maize.md). Public-source discovery, selective CC0 Dataverse acquisition, quarantine, image inventory, human review, Zimbabwe test gate and a three-class research training entry point are implemented. No maize images have been downloaded, approved or trained yet.

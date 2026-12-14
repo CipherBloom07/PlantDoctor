@@ -9,3 +9,7 @@ FieldMaizeLeaf-8,https://pmc.ncbi.nlm.nih.gov/articles/PMC13734969/,candidate_tr
 Tomato disease Sichuan,https://pmc.ncbi.nlm.nih.gov/articles/PMC12553018/,candidate_train_validation,REVIEW_REQUIRED,527 bacterial wilt images reported; inspect archive rights and diagnosis evidence
 PlantVillage author mirror,https://huggingface.co/datasets/mohanty/PlantVillage,candidate_train_validation,CC_BY_SA_3_0_DECLARED_REVIEW_REQUIRED,Review licence obligations and actual image provenance; not local field test
 Fashion-MNIST,https://github.com/zalandoresearch/fashion-mnist,nonplant_proxy_research,UPSTREAM_MIT_DECLARED,28x28 grayscale fashion items only; not representative farm negative images
+Makerere maize,https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LPGHKK,maize_healthy_msv_leaf_blight,CC0_1.0_CATALOGUE_CONFIRMED,Maize Leaf Blight is not automatically Northern Leaf Blight; Uganda source; no Zimbabwe field test
+KaraAgro AI Maize,https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/CXUMDS,maize_healthy_faw_msv,CC0_1.0_CATALOGUE_CONFIRMED,Large multi-file Ghana collection; inspect per-file provenance and group metadata before review
+FieldMaizeLeaf-8,https://zenodo.org/records/22162541,maize_faw_nlb_leafspot_nutrients,CC_BY_4.0_DECLARED,3975 field images; 26.4 GB; one Bangladesh site and phone; nutrient labels visually assessed not lab-confirmed
+TARI EWA-BELT maize,https://zenodo.org/records/17085836,maize_healthy_msv_mln_nlb,COPYRIGHT_PERMISSION_REQUIRED,Copyright notice present; obtain permission before reuse
