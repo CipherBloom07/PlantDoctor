@@ -5,6 +5,13 @@ import android.content.ActivityNotFoundException
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.content.res.ColorStateList
+import android.view.Gravity
+import android.view.ViewGroup
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -26,6 +33,13 @@ class MainActivity : ComponentActivity() {
     private lateinit var crops: List<Crop>
     private var preview: ImageView? = null
     private var currentScreen = "home"
+    private val ink = Color.rgb(24, 52, 39)
+    private val green = Color.rgb(23, 87, 56)
+    private val muted = Color.rgb(78, 99, 85)
+    private val paper = Color.rgb(246, 248, 243)
+    private val white = Color.WHITE
+    private var generation = 0
+    private var backAction: (() -> Unit)? = null
     private val camera = registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
         if (bitmap != null && currentScreen == "doctor") preview?.setImageBitmap(bitmap)
     }
@@ -43,71 +57,186 @@ class MainActivity : ComponentActivity() {
         crops = Catalogue.read(this)
         window.statusBarColor = Color.rgb(23, 66, 45)
         window.navigationBarColor = Color.rgb(23, 66, 45)
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (currentScreen == "home") { isEnabled = false; onBackPressedDispatcher.onBackPressed(); isEnabled = true }
+                else backAction?.invoke() ?: home()
+            }
+        })
         home()
     }
     private fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
     private fun toast(id: Int) = Toast.makeText(this, id, Toast.LENGTH_SHORT).show()
-    private fun screen(key: String, title: Int) {
-        currentScreen = key
-        preview = null
-        panel = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(24), dp(20), dp(24))
-            setBackgroundColor(Color.rgb(245, 248, 242))
+    private fun shape(fill: Int, radius: Int = 16, stroke: Int? = null) = GradientDrawable().apply {
+        setColor(fill); cornerRadius = dp(radius).toFloat()
+        if (stroke != null) setStroke(dp(1), stroke)
+    }
+    private fun label(value: String, size: Int = 16, bold: Boolean = false, colour: Int = ink) =
+        TextView(this).apply {
+            text = value; textSize = size.toFloat(); setTextColor(colour)
+            if (bold) typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+            setLineSpacing(dp(3).toFloat(), 1f)
         }
-        val scroll = ScrollView(this).apply { addView(panel); isFillViewport = true }
-        setContentView(scroll)
-        text(getString(title), 28, true)
-        text(getString(R.string.prototype), 13)
-        if (key != "home") button(R.string.back) { home() }
+    private fun add(view: View, margin: Int = 10) {
+        panel.addView(view, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(margin) })
+    }
+    private fun screen(key: String, title: Int, back: (() -> Unit)? = { home() }) {
+        generation++
+        currentScreen = key; backAction = back; preview = null
+        val frame = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; setBackgroundColor(paper)
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(frame) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom); insets
+        }
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(12)); setBackgroundColor(green)
+        }
+        if (key != "home") {
+            val nav = Button(this).apply {
+                text = getString(R.string.back_short); isAllCaps = false
+                setTextColor(white); background = shape(Color.rgb(38, 110, 72), 12)
+                minHeight = dp(48); minimumWidth = dp(64)
+                setOnClickListener { backAction?.invoke() ?: home() }
+            }
+            header.addView(nav, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(12) })
+        }
+        header.addView(label(getString(title), 21, true, white), LinearLayout.LayoutParams(0, -2, 1f))
+        frame.addView(header)
+        panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; setPadding(dp(18), dp(18), dp(18), dp(24))
+        }
+        frame.addView(ScrollView(this).apply { isFillViewport = true; addView(panel) }, LinearLayout.LayoutParams(-1, 0, 1f))
+        setContentView(frame); ViewCompat.requestApplyInsets(frame)
+        val notice = label(getString(R.string.prototype), 12, true, Color.rgb(107, 71, 16)).apply {
+            background = shape(Color.rgb(255, 242, 209), 12); setPadding(dp(12), dp(10), dp(12), dp(10))
+        }
+        add(notice, 16)
     }
     private fun text(value: String, size: Int = 16, bold: Boolean = false) {
-        panel.addView(TextView(this).apply {
-            text = value; textSize = size.toFloat()
-            setTextColor(Color.rgb(27, 54, 37))
-            if (bold) setTypeface(typeface, android.graphics.Typeface.BOLD)
-            setPadding(0, dp(8), 0, dp(8))
-        })
+        add(label(value, size, bold), 10)
     }
     private fun button(label: Int, action: () -> Unit) = button(getString(label), action)
     private fun button(label: String, action: () -> Unit) {
-        panel.addView(Button(this).apply {
-            text = label; isAllCaps = false; minHeight = dp(56)
+        add(Button(this).apply {
+            text = label; isAllCaps = false; minHeight = dp(52)
+            setTextColor(white); background = shape(green, 12)
+            setPadding(dp(14), dp(12), dp(14), dp(12))
             setOnClickListener { action() }
         })
     }
-    private fun home() {
-        screen("home", R.string.app_name)
-        text(getString(R.string.subtitle), 20)
-        button(R.string.doctor) { chooseCrop(true) }
-        button(R.string.handbook) { chooseCrop(false) }
-        button(R.string.history) { history() }
-        button(R.string.language) {
-            screen("language", R.string.language)
-            button(R.string.english) { home() }
-            text(getString(R.string.shona_pending))
-            text(getString(R.string.ndebele_pending))
+    private fun card(title: String, description: String, icon: Int, primary: Boolean = false, action: () -> Unit) {
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            background = shape(if (primary) green else white, 18, if (primary) null else Color.rgb(218, 228, 218))
+            setPadding(dp(16), dp(18), dp(16), dp(18)); minimumHeight = dp(86)
+            isClickable = true; isFocusable = true
+            contentDescription = "$title. $description"
+            setOnClickListener { action() }
         }
-        text(getString(R.string.data_local))
+        val picture = ImageView(this).apply {
+            setImageResource(icon); imageTintList = ColorStateList.valueOf(if (primary) white else green)
+            background = shape(if (primary) Color.rgb(44, 116, 78) else Color.rgb(229, 240, 228), 12)
+            setPadding(dp(10), dp(10), dp(10), dp(10)); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        card.addView(picture, LinearLayout.LayoutParams(dp(50), dp(50)).apply { marginEnd = dp(14) })
+        val body = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+            addView(label(title, 19, true, if (primary) white else ink))
+            addView(label(description, 14, false, if (primary) Color.rgb(224, 241, 229) else muted).apply { setPadding(0, dp(5), 0, 0) })
+        }
+        card.addView(body, LinearLayout.LayoutParams(0, -2, 1f)); add(card, 12)
+    }
+    private fun home() {
+        screen("home", R.string.app_name, null)
+        text(getString(R.string.offline_label), 13, true)
+        text(getString(R.string.subtitle), 26, true)
+        card(getString(R.string.doctor), getString(R.string.doctor_description), R.drawable.ic_scan, true) { chooseCrop(true) }
+        card(getString(R.string.handbook), getString(R.string.handbook_description), R.drawable.ic_book) { chooseCrop(false) }
+        card(getString(R.string.history), getString(R.string.history_description), R.drawable.ic_history) { history() }
+        card(getString(R.string.language), getString(R.string.language_description), R.drawable.ic_language) { language() }
+        text(getString(R.string.data_local), 13)
+    }
+    private fun language() {
+        screen("language", R.string.language)
+        card(getString(R.string.english), getString(R.string.current_language), R.drawable.ic_language) { home() }
+        text(getString(R.string.shona_pending))
+        text(getString(R.string.ndebele_pending))
     }
     private fun chooseCrop(doctor: Boolean) {
         screen("crops", R.string.crop)
-        crops.forEach { crop -> button(crop.name) { if (doctor) observe(crop) else handbook(crop) } }
+        text(getString(if (doctor) R.string.select_doctor_crop else R.string.select_handbook_crop), 16)
+        crops.forEach { crop ->
+            card(crop.name, getString(R.string.crop_entries, crop.problems.size), R.drawable.ic_leaf) {
+                if (doctor) observe(crop) else handbook(crop)
+            }
+        }
     }
     private fun handbook(crop: Crop) {
-        screen("handbook", R.string.handbook)
-        text(crop.name, 22, true)
-        text(getString(R.string.draft_catalogue))
-        crop.problems.forEach { text(it) }
-        text(getString(R.string.no_treatments))
-        text(getString(R.string.referral))
+        screen("handbook", R.string.handbook) { chooseCrop(false) }
+        text(crop.name, 26, true)
+        text(getString(R.string.draft_catalogue), 14)
+        text(getString(R.string.field_notes_title), 19, true)
+        card(getString(R.string.field_notes_title), getString(R.string.field_notes_description), R.drawable.ic_book) { lesson(crop) }
+        text(getString(R.string.problem_index), 19, true)
+        val search = EditText(this).apply {
+            hint = getString(R.string.search_problems); minHeight = dp(52); setSingleLine(true)
+            setPadding(dp(12), dp(8), dp(12), dp(8)); background = shape(white, 12, Color.rgb(218, 228, 218))
+        }
+        add(search)
+        val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        add(results)
+        fun render(query: String) {
+            results.removeAllViews()
+            val matches = crop.problems.filter { it.contains(query.trim(), ignoreCase = true) }
+            if (matches.isEmpty()) results.addView(label(getString(R.string.no_matches)))
+            matches.forEach { problem ->
+                results.addView(Button(this).apply {
+                    text = problem; isAllCaps = false; minHeight = dp(52); setTextColor(ink)
+                    background = shape(white, 12, Color.rgb(218, 228, 218)); setPadding(dp(12), dp(12), dp(12), dp(12))
+                    setOnClickListener { problemDetails(crop, problem) }
+                }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+            }
+        }
+        search.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { render(s?.toString().orEmpty()) }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+        render("")
+        text(getString(R.string.no_treatments), 14)
+    }
+    private fun lesson(crop: Crop) {
+        screen("lesson", R.string.field_notes_title) { handbook(crop) }
+        text(crop.name, 24, true)
+        listOf(R.string.note_1, R.string.note_2, R.string.note_3, R.string.note_4).forEachIndexed { i, id ->
+            text(getString(R.string.numbered_step, i + 1, getString(id)), 17)
+        }
+        text(getString(R.string.field_notes_limit), 14)
+        button(R.string.doctor) { observe(crop) }
+    }
+    private fun problemDetails(crop: Crop, problem: String) {
+        screen("problem", R.string.problem_details) { handbook(crop) }
+        text(crop.name, 14, true); text(problem, 25, true)
+        text(getString(R.string.problem_pending), 16)
+        listOf(R.string.confirm_section, R.string.spread_section, R.string.control_section, R.string.prevention_section).forEach {
+            text(getString(it), 18, true); text(getString(R.string.review_pending), 14)
+        }
+        text(getString(R.string.no_treatments), 15); text(getString(R.string.referral), 15)
+        button(R.string.doctor) { observe(crop) }
     }
     private fun observe(crop: Crop) {
-        screen("doctor", R.string.doctor)
+        screen("doctor", R.string.doctor) { chooseCrop(true) }
         text(crop.name, 22, true)
+        text(getString(R.string.photo_step), 19, true)
         text(getString(R.string.tips))
         val image = ImageView(this).apply {
             contentDescription = getString(R.string.photo_description)
+            background = shape(Color.rgb(227, 237, 225), 16)
+            setImageResource(R.drawable.ic_leaf)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
             scaleType = ImageView.ScaleType.FIT_CENTER
             layoutParams = LinearLayout.LayoutParams(-1, dp(160))
         }
@@ -138,11 +267,12 @@ class MainActivity : ComponentActivity() {
     }
     private fun history() {
         screen("history", R.string.history)
+        val request = generation
         lifecycleScope.launch {
             val entries = try { db.observations().recent() } catch (_: Exception) {
-                if (currentScreen == "history") text(getString(R.string.history_error)); return@launch
+                if (generation == request) text(getString(R.string.history_error)); return@launch
             }
-            if (currentScreen != "history") return@launch
+            if (generation != request) return@launch
             if (entries.isEmpty()) text(getString(R.string.no_history))
             entries.forEach {
                 text(getString(R.string.history_entry, it.crop, DateFormat.getDateTimeInstance().format(Date(it.createdAt)),

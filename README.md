@@ -21,3 +21,8 @@ Install the resulting debug APK on a test device. Release builds are deliberatel
 - Architecture and acceptance gates in docs/architecture.md.
 
 No internet permission is requested in this prototype. See the architecture document for deferred model, languages, audio, signed packs, expert queue, and backend.
+
+## Stage 2: interface and handbook navigation
+- Green, lightweight native UI with vector icons, 48dp+ actions, system-bar insets, and contextual Back navigation.
+- Searchable offline crop problem index and individual draft problem pages. Field observation guide included; approved agronomy content is not yet available.
+- GitHub Actions publishes the debug APK artifact after successful build/test/lint. Obtain it from the Actions run summary; debug only, not for field distribution.
