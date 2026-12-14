@@ -13,7 +13,7 @@ internal object ResearchMath {
         return (value.toInt()-zero)*scale.toDouble()
     }
     fun scores(logits: DoubleArray, temperature: Double): DoubleArray {
-        require(logits.size in listOf(2,4) && logits.all { it.isFinite() } && temperature.isFinite() && temperature in 0.25..8.0)
+        require(logits.size in 2..4 && logits.all { it.isFinite() } && temperature.isFinite() && temperature in 0.25..8.0)
         val max = logits.maxOrNull()!!
         val e = logits.map { exp((it-max)/temperature) }
         val sum = e.sum()
@@ -35,4 +35,12 @@ internal data class ResearchPolicy(val enabled: Boolean, val confidence: Double,
         return if(enabled && first in 0..1 && scores[first]>=confidence &&
             scores[first]-scores[order[1]]>=margin) first else -1
     }
+}
+
+/** Exact ordered contracts; never infer crop identity from output count alone. */
+internal object ResearchLabels {
+    val BEAN_BINARY = listOf("beans_healthy","beans_1")
+    val BEAN_EXPANDED = BEAN_BINARY + listOf("angular_leaf_spot_research","nonplant_proxy")
+    val MAIZE = listOf("maize_healthy","maize_streak_virus","maize_fall_armyworm_damage")
+    fun supported(labels: List<String>) = labels == BEAN_BINARY || labels == BEAN_EXPANDED || labels == MAIZE
 }

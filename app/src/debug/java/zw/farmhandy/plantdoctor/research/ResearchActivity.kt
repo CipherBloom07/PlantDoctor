@@ -79,9 +79,12 @@ class ResearchActivity : ComponentActivity() {
         lifecycleScope.launch {
             val result=try {
                 val r=withContext(Dispatchers.IO) { PilotRunner.run(contentResolver,manifest,model,photo) }
-                val header=getString(R.string.research_result,r.scores[0],r.scores[1])
-                val extra=if(r.scores.size==4) getString(R.string.research_extra,r.scores[2],r.scores[3]) else ""
+                val maize=r.labels==ResearchLabels.MAIZE
+                val header=if(maize) getString(R.string.research_maize_result,r.scores[0],r.scores[1],r.scores[2])
+                    else getString(R.string.research_result,r.scores[0],r.scores[1])
+                val extra=if(r.labels==ResearchLabels.BEAN_EXPANDED) getString(R.string.research_extra,r.scores[2],r.scores[3]) else ""
                 val decision=when {
+                    maize -> getString(R.string.research_maize_withheld)
                     !r.policyEnabled -> getString(R.string.research_policy_disabled)
                     r.decision==0 -> getString(R.string.research_candidate_healthy)
                     r.decision==1 -> getString(R.string.research_candidate_rust)

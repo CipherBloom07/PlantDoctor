@@ -13,6 +13,17 @@ class ResearchMathTest {
         assertEquals(.5,scores[0],1e-9)
         assertEquals(1.0,scores.sum(),1e-9)
     }
+    @Test fun maizeContractAndThreeClassScores() {
+        assertTrue(ResearchLabels.supported(ResearchLabels.MAIZE))
+        assertTrue(ResearchLabels.supported(ResearchLabels.BEAN_BINARY))
+        assertTrue(ResearchLabels.supported(ResearchLabels.BEAN_EXPANDED))
+        assertFalse(ResearchLabels.supported(ResearchLabels.MAIZE.reversed()))
+        assertFalse(ResearchLabels.supported(listOf("maize_healthy","beans_1","maize_streak_virus")))
+        val scores=ResearchMath.scores(doubleArrayOf(0.0,1.0,2.0),1.0)
+        assertEquals(3,scores.size)
+        assertEquals(1.0,scores.sum(),1e-9)
+        assertTrue(scores[2]>scores[1] && scores[1]>scores[0])
+    }
     @Test fun fourClassSoftmaxAndFrozenPolicy() {
         assertEquals(1.0,ResearchMath.scores(doubleArrayOf(1.0,2.0,3.0,4.0),1.0).sum(),1e-9)
         val p=ResearchPolicy(true,.8,.2)

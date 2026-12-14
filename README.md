@@ -64,3 +64,6 @@ See [Stage 11C](docs/stage11c-maize-quality.md). YEESI healthy, MSV and FAW sour
 
 ## Stage 11D: conditional maize research benchmark
 See [Stage 11D](docs/stage11d-maize-research.md). Metadata retry recovery, heuristic duplicate grouping, and a separate source-only maize training benchmark conditional on successful acquisition and split coverage. No reviewed dataset gate changed; no farmer-facing model enabled.
+
+## Stage 11E: maize research evaluation and Android bench
+See [maize evaluation and offline bench](docs/stage11e-maize-evaluation.md). A real three-class maize source benchmark completed. Debug Android accepts its exact ordered score-only contract; no diagnostic output or bundled weights. No field validation.

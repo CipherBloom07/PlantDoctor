@@ -19,11 +19,10 @@ import android.os.SystemClock
 internal object PilotRunner {
     const val SIZE = 160
     const val MODEL_LIMIT = 9_999_999
-    private val binaryLabels = listOf("beans_healthy","beans_1")
-    private val expandedLabels = binaryLabels + listOf("angular_leaf_spot_research","nonplant_proxy")
+    private val expandedLabels = ResearchLabels.BEAN_EXPANDED
     private data class Contract(val labels: List<String>, val temperature: Double, val policy: ResearchPolicy?)
     data class Result(val scores: DoubleArray, val milliseconds: Double, val bytes: Int,
-        val endToEndMs: Double, val decision: Int, val policyEnabled: Boolean)
+        val endToEndMs: Double, val decision: Int, val policyEnabled: Boolean, val labels: List<String>)
     private fun read(resolver: ContentResolver, uri: Uri, limit: Int): ByteArray {
         val input = resolver.openInputStream(uri) ?: error("Unable to open selected file")
         return input.use { source ->
@@ -43,7 +42,7 @@ internal object PilotRunner {
             meta.get("app_install_allowed")==false && meta.get("model_size_target_met")==true) { "Not a supported research manifest" }
         val list=meta.getJSONArray("labels")
         val labels=(0 until list.length()).map { list.getString(it) }
-        require(labels==binaryLabels || labels==expandedLabels) { "Wrong model labels or order" }
+        require(ResearchLabels.supported(labels)) { "Wrong model labels or order" }
         val input=meta.getJSONObject("input")
         val shape=input.getJSONArray("shape")
         require(shape.length()==4 && listOf(1,SIZE,SIZE,3).indices.all { shape.getInt(it)==listOf(1,SIZE,SIZE,3)[it] })
@@ -63,7 +62,7 @@ internal object PilotRunner {
             require(p.get("enabled") is Boolean && p.get("confidence") is Number && p.get("margin") is Number)
             ResearchPolicy(p.getBoolean("enabled"),p.getDouble("confidence"),p.getDouble("margin"))
         } else {
-            require(!output.has("research_policy")) { "Unexpected binary policy" }
+            require(!output.has("research_policy")) { "Unexpected policy for score-only research model" }
             null
         }
         return Contract(labels,temperature,policy)
@@ -130,7 +129,7 @@ internal object PilotRunner {
             val scores=ResearchMath.scores(logits,contract.temperature)
             val decision=contract.policy?.decision(scores) ?: -1
             val totalMs=(SystemClock.elapsedRealtimeNanos()-overallStart)/1_000_000.0
-            return Result(scores,ms,model.size,totalMs,decision,contract.policy?.enabled==true)
+            return Result(scores,ms,model.size,totalMs,decision,contract.policy?.enabled==true,contract.labels)
         }
     }
 }
