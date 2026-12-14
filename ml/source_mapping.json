@@ -1,0 +1,13 @@
+{
+  "plantvillage": {
+    "Corn_(maize)___Northern_Leaf_Blight": "maize_3",
+    "Corn_(maize)___healthy": "maize_healthy",
+    "Tomato___Early_blight": "tomato_1",
+    "Tomato___Late_blight": "tomato_2",
+    "Tomato___healthy": "tomato_healthy"
+  },
+  "makerere": {
+    "bean_rust": "beans_1",
+    "healthy": "beans_healthy"
+  }
+}

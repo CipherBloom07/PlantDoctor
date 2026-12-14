@@ -34,3 +34,6 @@ Crop-specific guided checks (maize, tomato, beans), yes/no/not sure answers, off
 
 ## Stage 4: research model training
 See [ML training guide](docs/stage4-training.md). Two lightweight architectures, local reviewed dataset intake, training, validation-based selection, float/INT8 export and held-out evaluation are implemented as research code. No dataset or trained model is included. App diagnosis stays disabled.
+
+## Stage 5: dataset acquisition
+See [dataset acquisition and quarantine](docs/stage5-datasets.md). The Makerere downloader and public source audit are configured; candidate inventory, review export and exact label mapping are implemented. No images are automatically approved or committed to Git. A real reviewed dataset is still required before training.
