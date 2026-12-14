@@ -6,11 +6,20 @@ import unittest
 import zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"ml"))
-from acquire_makerere import extract
+from acquire_makerere import extract, verify_archive, EXPECTED, URLS
 from inventory import inventory
 from review_to_manifest import export
 
 class AcquisitionTests(unittest.TestCase):
+    def test_mirror_and_pinned_integrity(self):
+        for split, (size, digest) in EXPECTED.items():
+            self.assertIn("huggingface.co/datasets/AI-Lab-Makerere/beans/", URLS[split])
+            verify_archive(split, size, digest)
+            with self.assertRaisesRegex(ValueError, "mismatch"):
+                verify_archive(split, size, "0"*64)
+            with self.assertRaisesRegex(ValueError, "mismatch"):
+                verify_archive(split, size-1, digest)
+
     def test_extract_and_inventory_stays_pending(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

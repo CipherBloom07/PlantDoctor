@@ -17,3 +17,6 @@ Only after every target label has reviewed coverage in all splits:
 python ml/review_to_manifest.py --review ml/data/review.csv --root ml/data --output ml/data/manifest.csv
 ```
 Then follow stage4-training.md. The export validates coverage and integrity; human sign-off remains essential. It cannot prove identity, rights, or genuine independent field provenance. Do not publish a model from incomplete data. Full 17-class training remains blocked until coverage and minimum counts are met. No automatic split generation or fabricated images.
+
+## HTTP 403 recovery
+The original Google Cloud endpoints are unavailable (403). The downloader now uses the Makerere AI Lab Hugging Face mirror at https://huggingface.co/datasets/AI-Lab-Makerere/beans/tree/main/data. Each archive must match both the published original byte length and SHA-256 before extraction. If a network blocks programmatic downloads, download train.zip, validation.zip and test.zip in a browser from that page and run `python ml/acquire_makerere.py --root ml/data --archive-dir <folder>` instead. Existing quarantine is never overwritten; failed downloads leave no completed dataset. Run inventory only after acquisition exits successfully. Candidate review rules are unchanged.
