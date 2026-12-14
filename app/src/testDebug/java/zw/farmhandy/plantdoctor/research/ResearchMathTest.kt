@@ -24,6 +24,15 @@ class ResearchMathTest {
         assertEquals(1.0,scores.sum(),1e-9)
         assertTrue(scores[2]>scores[1] && scores[1]>scores[0])
     }
+    @Test fun tomatoContractNeverConfusedWithMaize() {
+        assertTrue(ResearchLabels.supported(ResearchLabels.TOMATO))
+        assertFalse(ResearchLabels.supported(ResearchLabels.TOMATO.reversed()))
+        assertFalse(ResearchLabels.supported(listOf("tomato_healthy","maize_streak_virus","tomato_2")))
+        assertNotEquals(ResearchLabels.MAIZE,ResearchLabels.TOMATO)
+        assertTrue(ResearchLabels.scoreOnly(ResearchLabels.TOMATO))
+        assertTrue(ResearchLabels.scoreOnly(ResearchLabels.MAIZE))
+        assertFalse(ResearchLabels.scoreOnly(ResearchLabels.BEAN_EXPANDED))
+    }
     @Test fun fourClassSoftmaxAndFrozenPolicy() {
         assertEquals(1.0,ResearchMath.scores(doubleArrayOf(1.0,2.0,3.0,4.0),1.0).sum(),1e-9)
         val p=ResearchPolicy(true,.8,.2)

@@ -1,6 +1,6 @@
 <resources>
     <string name="research_launcher">MundaWise Research</string>
-    <string name="research_warning">RESEARCH ONLY — NOT A DIAGNOSIS. These limited bean and maize benchmarks may misclassify unrelated images. Selecting a maize model does not verify that the photo depicts maize. Even an accepted research candidate is not a confirmed diagnosis. Do not use scores for treatment or field decisions. Import only models you built yourself or obtained from a trusted research source. A checksum is not a signature.</string>
+    <string name="research_warning">RESEARCH ONLY — NOT A DIAGNOSIS. These limited bean, maize and tomato benchmarks may misclassify unrelated images. Selecting a crop model does not verify the crop in the photo. Even an accepted research candidate is not a confirmed diagnosis. Do not use scores for treatment or field decisions. Import only models you built yourself or obtained from a trusted research source. A checksum is not a signature.</string>
     <string name="research_manifest">1. Select candidate_manifest.json</string>
     <string name="research_model">2. Select int8.tflite</string>
     <string name="research_photo">3. Select a test photograph</string>
@@ -18,4 +18,6 @@
     <string name="research_timing">Interpreter invoke: %1$.1f ms\nFile read, preparation and inference: %2$.1f ms\nModel: %3$d bytes\nNo general plant-presence or unknown-class validation.</string>
     <string name="research_maize_result">Maize research scores only\nHealthy maize: %1$.3f\nMaize streak virus: %2$.3f\nFall armyworm damage: %3$.3f</string>
     <string name="research_maize_withheld">Unable to diagnose — maize model has no validated rejection policy. All diagnostic predictions withheld. Scores do not confirm a pest or disease.</string>
+    <string name="research_tomato_result">Tomato research scores only\nHealthy tomato: %1$.3f\nEarly blight: %2$.3f\nLate blight: %3$.3f</string>
+    <string name="research_tomato_withheld">Unable to diagnose — tomato model has no validated rejection policy. All diagnostic predictions withheld. Scores do not confirm a disease.</string>
 </resources>

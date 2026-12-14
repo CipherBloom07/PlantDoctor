@@ -10,8 +10,8 @@ android {
         applicationId = "zw.farmhandy.plantdoctor"
         minSdk = 21
         targetSdk = 35
-        versionCode = 7
-        versionName = "0.6.0-dev"
+        versionCode = 8
+        versionName = "0.7.0-dev"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

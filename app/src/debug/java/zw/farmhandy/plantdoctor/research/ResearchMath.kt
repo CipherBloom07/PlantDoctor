@@ -42,5 +42,7 @@ internal object ResearchLabels {
     val BEAN_BINARY = listOf("beans_healthy","beans_1")
     val BEAN_EXPANDED = BEAN_BINARY + listOf("angular_leaf_spot_research","nonplant_proxy")
     val MAIZE = listOf("maize_healthy","maize_streak_virus","maize_fall_armyworm_damage")
-    fun supported(labels: List<String>) = labels == BEAN_BINARY || labels == BEAN_EXPANDED || labels == MAIZE
+    val TOMATO = listOf("tomato_healthy","tomato_1","tomato_2")
+    fun supported(labels: List<String>) = labels == BEAN_BINARY || labels == BEAN_EXPANDED || labels == MAIZE || labels == TOMATO
+    fun scoreOnly(labels: List<String>) = labels == MAIZE || labels == TOMATO
 }

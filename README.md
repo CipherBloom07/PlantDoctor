@@ -70,3 +70,6 @@ See [maize evaluation and offline bench](docs/stage11e-maize-evaluation.md). A r
 
 ## Stage 12: Tomato Doctor source benchmark
 See [Tomato Doctor research](docs/stage12-tomato.md). Author-source PlantVillage controlled leaf benchmark for healthy tomato, early and late blight; original test held out, upstream leaf-group checks and unsupported disease challenge. No farmer diagnosis approval or model redistribution.
+
+## Stage 12B: tomato research evaluation and Android compatibility
+See [tomato evaluation](docs/stage12b-tomato-evaluation.md). The source benchmark completed; the debug bench accepts its exact ordered contract and displays scores while withholding every diagnostic prediction. No bundled weights or field approval.
