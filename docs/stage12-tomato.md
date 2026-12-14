@@ -1,0 +1,9 @@
+# Stage 12 — Tomato Doctor source benchmark
+
+Source: author-maintained https://huggingface.co/datasets/mohanty/PlantVillage, Mohanty, Hughes and Salathé (2016), DOI 10.3389/fpls.2016.01419. Dataset card declares CC BY-SA 3.0; loader comments that the licence should be verified. Research-only acquisition; independently clarify licence and model redistribution obligations before distributing weights. No images or weights published by CI.
+
+Initial classes: Tomato___healthy -> tomato_healthy; Tomato___Early_blight -> tomato_1; Tomato___Late_blight -> tomato_2. No bacterial wilt or whitefly class. Bacterial spot is not bacterial wilt; spider mites are not whiteflies. Bacterial spot, leaf mold and Septoria from the original source test are unsupported-condition confidence challenges, not trained labels.
+
+The script resolves an immutable repository revision and verifies the archive LFS SHA256 and byte length, with a 3 GB bound. It extracts selected color images only, preserves original author train/test partitions, uses recognized upstream leaf map IDs, withholds missing/ambiguous groups and groups crossing source partitions or labels, filters unreadable images and exact decoded-pixel conflicts, then creates a grouped validation set from source train. Minimum coverage checks block training if data is inadequate. No proof of all near-duplicate or capture-group independence. MobileNetV2, six training and two fine-tuning epochs, 160 RGB, float/INT8 output, validation calibration. Reports are source-only, controlled-image accuracy, not field validation. A high score on unsupported diseases is a failure signal, not a diagnosis.
+
+Local (Python 3.11 venv, requirements installed): python ml/train_tomato_research.py --out ml/runs/tomato-research-local. Archive about 2.18 GB, local output must be new. The GitHub workflow avoids local download. No model bundled or Android tomato support yet; canonical 17-class reviewed gate unchanged. 

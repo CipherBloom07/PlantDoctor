@@ -1,0 +1,36 @@
+name: MundaWise tomato source research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ml/tomato_source.py'
+      - 'ml/train_tomato_research.py'
+      - '.github/workflows/tomato-research.yml'
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TF_NUM_INTRAOP_THREADS: '2'
+      TF_NUM_INTEROP_THREADS: '2'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r ml/requirements.txt
+      - run: python -m unittest discover -s tools -p 'test_tomato_source.py'
+      - run: python ml/train_tomato_research.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MundaWise-tomato-research-reports
+          path: |
+            ml/runs/tomato-research/coverage.json
+            ml/runs/tomato-research/evaluation.json
+            ml/runs/tomato-research/candidate_manifest.json
+          if-no-files-found: warn
+          retention-days: 14

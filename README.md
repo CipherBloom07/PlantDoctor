@@ -67,3 +67,6 @@ See [Stage 11D](docs/stage11d-maize-research.md). Metadata retry recovery, heuri
 
 ## Stage 11E: maize research evaluation and Android bench
 See [maize evaluation and offline bench](docs/stage11e-maize-evaluation.md). A real three-class maize source benchmark completed. Debug Android accepts its exact ordered score-only contract; no diagnostic output or bundled weights. No field validation.
+
+## Stage 12: Tomato Doctor source benchmark
+See [Tomato Doctor research](docs/stage12-tomato.md). Author-source PlantVillage controlled leaf benchmark for healthy tomato, early and late blight; original test held out, upstream leaf-group checks and unsupported disease challenge. No farmer diagnosis approval or model redistribution.
