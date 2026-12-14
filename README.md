@@ -31,3 +31,6 @@ No internet permission is requested in this prototype. See the architecture docu
 
 ## Stage 3: Plant Doctor observation workflow
 Crop-specific guided checks (maize, tomato, beans), yes/no/not sure answers, offline observation review and basic photo brightness/detail checks. No disease classification occurs until a validated model and plant rejection mechanism exist. The ML manifest validator and preparation guide are in `ml/` and `docs/stage3-ml.md`. No data or model binaries are included.
+
+## Stage 4: research model training
+See [ML training guide](docs/stage4-training.md). Two lightweight architectures, local reviewed dataset intake, training, validation-based selection, float/INT8 export and held-out evaluation are implemented as research code. No dataset or trained model is included. App diagnosis stays disabled.

@@ -32,3 +32,18 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+  ml-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TF_NUM_INTRAOP_THREADS: "2"
+      TF_NUM_INTEROP_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r ml/requirements.txt
+      - run: python -m compileall -q ml
+      - run: python ml/smoke_test.py

@@ -1,0 +1,4 @@
+source,url,role,status,limitations
+PlantVillage,https://github.com/spMohanty/PlantVillage-Dataset,candidate_train,REVIEW_REQUIRED,Confirm source and image licence; controlled images cannot replace local field test
+PlantDoc,https://github.com/pratikkayal/PlantDoc-Dataset,candidate_train_or_validation,REVIEW_REQUIRED,Repository CC BY 4.0 notice; internet-scraped image provenance and rights need review
+Zimbabwe field collection,,independent_test_and_training,NOT_COLLECTED,Explicit consent or documented rights and expert label confirmation required
