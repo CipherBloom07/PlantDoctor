@@ -9,5 +9,43 @@
   "makerere": {
     "bean_rust": "beans_1",
     "healthy": "beans_healthy"
+  },
+  "field_collection": {
+    "maize_1": "maize_1",
+    "maize_2": "maize_2",
+    "maize_3": "maize_3",
+    "maize_4": "maize_4",
+    "tomato_1": "tomato_1",
+    "tomato_2": "tomato_2",
+    "tomato_3": "tomato_3",
+    "tomato_4": "tomato_4",
+    "beans_1": "beans_1",
+    "beans_2": "beans_2",
+    "beans_3": "beans_3",
+    "beans_4": "beans_4",
+    "maize_healthy": "maize_healthy",
+    "tomato_healthy": "tomato_healthy",
+    "beans_healthy": "beans_healthy",
+    "unknown": "unknown",
+    "non_plant": "non_plant"
+  },
+  "reviewed_source_intake": {
+    "maize_1": "maize_1",
+    "maize_2": "maize_2",
+    "maize_3": "maize_3",
+    "maize_4": "maize_4",
+    "tomato_1": "tomato_1",
+    "tomato_2": "tomato_2",
+    "tomato_3": "tomato_3",
+    "tomato_4": "tomato_4",
+    "beans_1": "beans_1",
+    "beans_2": "beans_2",
+    "beans_3": "beans_3",
+    "beans_4": "beans_4",
+    "maize_healthy": "maize_healthy",
+    "tomato_healthy": "tomato_healthy",
+    "beans_healthy": "beans_healthy",
+    "unknown": "unknown",
+    "non_plant": "non_plant"
   }
 }

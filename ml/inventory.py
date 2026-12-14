@@ -18,7 +18,8 @@ def inventory(root, output, report):
         raise FileExistsError("Refusing to overwrite review data")
     rows = []
     counts, duplicates = Counter(), Counter()
-    seen = set()
+    seen = {}
+    conflicts = set()
     for key, folders in MAPPING.items():
         base = root / key
         if not base.is_dir():
@@ -37,14 +38,18 @@ def inventory(root, output, report):
             label = folders[original]
             if digest in seen:
                 duplicates[label] += 1
-                # Keep first occurrence quarantined; human reviewer must inspect split/provenance conflicts.
+                old = seen[digest]
+                if old["proposed_label"] != label or old["original_split"] != original_split:
+                    conflicts.add(digest)
                 continue
-            seen.add(digest)
             row = dict.fromkeys(FIELDS, "")
             row.update(path=image.relative_to(root).as_posix(), source_key=key, original_label=original,
                        proposed_label=label, original_split=original_split, sha256=digest, review_status="PENDING")
+            seen[digest] = row
             rows.append(row)
             counts[label] += 1
+    rows = [row for row in rows if row["sha256"] not in conflicts]
+    counts = Counter(row["proposed_label"] for row in rows)
     if not rows:
         raise ValueError("No mapped candidate images found")
     with output.open("x", newline="", encoding="utf-8") as f:
@@ -52,7 +57,7 @@ def inventory(root, output, report):
     labels = json.loads(Path(__file__).with_name("labels.json").read_text())["labels"]
     result = {"status":"CANDIDATES_ONLY","candidate_count":len(rows),"approved_count":0,
               "candidates_by_label":{label:counts[label] for label in labels},
-              "exact_duplicate_files_skipped":dict(duplicates)}
+              "exact_duplicate_files_skipped":dict(duplicates), "conflicting_duplicate_hashes":sorted(conflicts)}
     with report.open("x", encoding="utf-8") as f:
         json.dump(result, f, indent=2)
     return result

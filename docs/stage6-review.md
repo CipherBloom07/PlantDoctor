@@ -1,0 +1,11 @@
+# Stage 6 — dataset expansion and review
+Sources recorded: CCMT Ghana (maize streak and fall armyworm), FieldMaizeLeaf-8 (maize stress; nutrient labels are visual, not laboratory confirmed), Sichuan tomato bacterial wilt dataset, PlantVillage author mirror. See ml/sources.csv. These are candidate sources; no additional images are claimed downloaded, rights approved or labels verified. Keep original raw files, provenance, split and capture groups; do not use augmented copies or rename ambiguous conditions as target diseases. For consented field images use ml/data/field_collection/<target label ID>/; for separately reviewed public source intake use ml/data/reviewed_source_intake/<target label ID>/ with original source split folders above label where known. Both directories quarantine all rows. Record individual provenance in review. No source rights or local field status is inferred from folder names.
+
+From repository root, after the Makerere download:
+```powershell
+python ml/review_workspace.py --root ml/data merge --existing ml/data/review.csv --output ml/data/review-stage6.csv
+python -m pip install Pillow
+python ml/review_gui.py --root ml/data --review ml/data/review-stage6.csv --output ml/data/review-stage6-checked.csv
+python ml/review_workspace.py --root ml/data audit --review ml/data/review-stage6-checked.csv --report ml/data/stage6-audit.json
+```
+GUI uses Python tkinter (standard Windows installer option) and Pillow, not TensorFlow. Save closes the UI and creates a new CSV; reopen saved file with a new output filename for further review. Do not approve without image inspection, reviewer identity, evidence, licence or consent and valid capture groups. Expert review is a human responsibility. Review merge preserves previous file and decisions except hashes with new conflicts, which revert to pending in the new file. Conflicting exact duplicates are excluded from new candidate inventory. Near duplicates still need human review. Audit checks file integrity and minimum split coverage, not agronomic truth. Original non-Zimbabwe test images remain reserved and cannot be used in local test or training. Existing exporter and training gate remain unchanged; a full 17-class approved manifest is still required. No model trained.

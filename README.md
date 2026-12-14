@@ -37,3 +37,6 @@ See [ML training guide](docs/stage4-training.md). Two lightweight architectures,
 
 ## Stage 5: dataset acquisition
 See [dataset acquisition and quarantine](docs/stage5-datasets.md). The Makerere downloader and public source audit are configured; candidate inventory, review export and exact label mapping are implemented. No images are automatically approved or committed to Git. A real reviewed dataset is still required before training.
+
+## Stage 6: image review and dataset expansion
+See [local review workspace](docs/stage6-review.md). New candidate sources, local expert review UI, non-destructive inventory expansion and approved coverage audit. No automatic approval or real training.

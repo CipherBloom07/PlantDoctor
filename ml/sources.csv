@@ -4,3 +4,7 @@ PlantDoc,https://github.com/pratikkayal/PlantDoc-Dataset,candidate_train_or_vali
 Zimbabwe field collection,,independent_test_and_training,NOT_COLLECTED,Explicit consent or documented rights and expert label confirmation required
 Makerere iBean,https://github.com/AI-Lab-Makerere/ibean,candidate_train_validation,UPSTREAM_MIT_DECLARED_REVIEW_REQUIRED,Original test reserved; Uganda not Zimbabwe; only healthy and bean rust mapped
 Tanzania common beans,https://zenodo.org/records/15685315,candidate_train_validation,REVIEW_REQUIRED,Healthy rust anthracnose; verify rights and provenance before download
+CCMT Ghana,https://data.mendeley.com/datasets/bwh3zbpkpv/1,candidate_train_validation,CC_BY_4_0_DECLARED_REVIEW_REQUIRED,Maize streak virus and fall armyworm; inspect raw images and labels; exclude augmented copies
+FieldMaizeLeaf-8,https://pmc.ncbi.nlm.nih.gov/articles/PMC13734969/,candidate_train_validation,CC_BY_4_0_DECLARED_REVIEW_REQUIRED,Maize fall armyworm northern leaf blight healthy and visual nitrogen stress; deficiency not lab confirmed
+Tomato disease Sichuan,https://pmc.ncbi.nlm.nih.gov/articles/PMC12553018/,candidate_train_validation,REVIEW_REQUIRED,527 bacterial wilt images reported; inspect archive rights and diagnosis evidence
+PlantVillage author mirror,https://huggingface.co/datasets/mohanty/PlantVillage,candidate_train_validation,CC_BY_SA_3_0_DECLARED_REVIEW_REQUIRED,Review licence obligations and actual image provenance; not local field test
