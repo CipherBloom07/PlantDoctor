@@ -55,3 +55,6 @@ See [Stage 10 evaluation](docs/stage10-evaluation.md). Debug research supports b
 
 ## Stage 11: Maize Doctor data foundation
 See [Maize Doctor dataset and training workflow](docs/stage11-maize.md). Public-source discovery, selective CC0 Dataverse acquisition, quarantine, image inventory, human review, Zimbabwe test gate and a three-class research training entry point are implemented. No maize images have been downloaded, approved or trained yet.
+
+## Stage 11B: maize acquisition audit
+See [bounded acquisition](docs/stage11b-acquisition.md). Automated catalogue discovery and conditional single-archive MSV acquisition; reports only in public CI. No bulk dataset download or auto-approval.

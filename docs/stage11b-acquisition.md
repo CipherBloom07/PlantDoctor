@@ -1,0 +1,6 @@
+# Stage 11B — bounded maize acquisition
+KaraAgro/Makerere live Dataverse metadata audit lists actual file IDs, checksums and sizes where reachable, sorts archives by size and marks those below 1 GiB. RAR archives are not automatically extracted. The original collections are large; no automatic bulk download.
+YEESI Lab Dataset v1, Zenodo 7729285: the published maize_streak_virus.zip is about 455.5 MB, checksum MD5 39f75a5906d959d973fbfdcf0d69c204. Source: https://zenodo.org/records/7729285 . The audit requires a recognized live reuse licence, exact archive name/checksum and a 600 MB hard limit. It checks the full archive before safe ZIP extraction and inventory. No image is approved; no crop or disease label is independently verified. The GitHub workflow publishes only JSON reports, not photos, archives or review rows. A failed network or licence check is reported explicitly and blocks acquisition.
+Local metadata only: python ml/maize_acquisition_audit.py
+Local conditional download: python ml/maize_acquisition_audit.py --root ml/data/maize/stage11b-local --acquire-msv
+Use a fresh report directory for repeat runs. The smaller download is a single MSV class; healthy, FAW and Zimbabwe field images still required. No maize training started. Existing bean models and canonical maize review gate unchanged.
