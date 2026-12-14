@@ -28,3 +28,6 @@ No internet permission is requested in this prototype. See the architecture docu
 - Green, lightweight native UI with vector icons, 48dp+ actions, system-bar insets, and contextual Back navigation.
 - Searchable offline crop problem index and individual draft problem pages. Field observation guide included; approved agronomy content is not yet available.
 - GitHub Actions publishes the debug APK artifact after successful build/test/lint. Obtain it from the Actions run summary; debug only, not for field distribution.
+
+## Stage 3: Plant Doctor observation workflow
+Crop-specific guided checks (maize, tomato, beans), yes/no/not sure answers, offline observation review and basic photo brightness/detail checks. No disease classification occurs until a validated model and plant rejection mechanism exist. The ML manifest validator and preparation guide are in `ml/` and `docs/stage3-ml.md`. No data or model binaries are included.

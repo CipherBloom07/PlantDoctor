@@ -7,3 +7,7 @@ local.properties
 *.keystore
 .env
 __pycache__/
+
+ml/data/
+ml/runs/
+ml/.venv/

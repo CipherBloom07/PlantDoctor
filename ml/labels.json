@@ -1,0 +1,22 @@
+{
+  "status": "DRAFT_TARGETS",
+  "labels": [
+    "maize_1",
+    "maize_2",
+    "maize_3",
+    "maize_4",
+    "tomato_1",
+    "tomato_2",
+    "tomato_3",
+    "tomato_4",
+    "beans_1",
+    "beans_2",
+    "beans_3",
+    "beans_4",
+    "maize_healthy",
+    "tomato_healthy",
+    "beans_healthy",
+    "unknown",
+    "non_plant"
+  ]
+}

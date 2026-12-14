@@ -24,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import zw.farmhandy.plantdoctor.data.*
+import zw.farmhandy.plantdoctor.domain.*
 import java.text.DateFormat
 import java.util.Date
 
@@ -40,14 +41,17 @@ class MainActivity : ComponentActivity() {
     private val white = Color.WHITE
     private var generation = 0
     private var backAction: (() -> Unit)? = null
+    private var photoStatus: TextView? = null
+    private var photoGeneration = -1
     private val camera = registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
-        if (bitmap != null && currentScreen == "doctor") preview?.setImageBitmap(bitmap)
+        if (bitmap != null && currentScreen == "doctor" && generation == photoGeneration) showPhoto(bitmap)
     }
     private val gallery = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) lifecycleScope.launch {
+            val request = photoGeneration
             val bitmap = withContext(Dispatchers.IO) { decodeThumbnail(uri) }
-            if (currentScreen == "doctor") {
-                if (bitmap == null) toast(R.string.photo_error) else preview?.setImageBitmap(bitmap)
+            if (currentScreen == "doctor" && generation == request) {
+                if (bitmap == null) toast(R.string.photo_error) else showPhoto(bitmap)
             }
         }
     }
@@ -82,7 +86,7 @@ class MainActivity : ComponentActivity() {
     }
     private fun screen(key: String, title: Int, back: (() -> Unit)? = { home() }) {
         generation++
-        currentScreen = key; backAction = back; preview = null
+        currentScreen = key; backAction = back; preview = null; photoStatus = null
         val frame = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setBackgroundColor(paper)
         }
@@ -242,24 +246,87 @@ class MainActivity : ComponentActivity() {
         }
         panel.addView(image); preview = image
         button(R.string.camera) {
-            try { camera.launch(null) } catch (_: ActivityNotFoundException) { toast(R.string.camera_error) }
+            try { photoGeneration = generation; camera.launch(null) } catch (_: ActivityNotFoundException) { toast(R.string.camera_error) }
             catch (_: SecurityException) { toast(R.string.camera_error) }
         }
         button(R.string.gallery) {
-            try { gallery.launch("image/*") } catch (_: ActivityNotFoundException) { toast(R.string.photo_error) }
+            try { photoGeneration = generation; gallery.launch("image/*") } catch (_: ActivityNotFoundException) { toast(R.string.photo_error) }
         }
+        photoStatus = label(getString(R.string.photo_waiting), 15).also { add(it) }
+        text(getString(R.string.model_unavailable), 15)
+        text(getString(R.string.symptoms_step), 19, true)
+        text(getString(R.string.questionnaire_intro))
+        button(R.string.start_questions) { questionnaire(crop, Questionnaire.forCrop(crop.id), emptyList()) }
+        text(getString(R.string.no_treatments))
+        text(getString(R.string.referral))
+    }
+    private fun showPhoto(bitmap: Bitmap) {
+        preview?.setImageBitmap(bitmap)
+        // Sample at most 64 x 64 pixels; no full-resolution allocation.
+        val quality = PhotoQuality.inspect(bitmap.width, bitmap.height) { x, y ->
+            val pixel = bitmap.getPixel(x, y)
+            (77 * Color.red(pixel) + 150 * Color.green(pixel) + 29 * Color.blue(pixel)) / 256
+        }
+        photoStatus?.text = getString(when (quality) {
+            PhotoQuality.Result.TOO_SMALL -> R.string.quality_small
+            PhotoQuality.Result.DARK -> R.string.quality_dark
+            PhotoQuality.Result.BRIGHT -> R.string.quality_bright
+            PhotoQuality.Result.LOW_DETAIL -> R.string.quality_detail
+            PhotoQuality.Result.PREVIEW_ACCEPTED -> R.string.quality_ok
+        })
+    }
+    private fun questionText(id: String): String = getString(when (id) {
+        "leaf_marks" -> R.string.q_marks
+        "yellowing" -> R.string.q_yellow
+        "holes" -> R.string.q_holes
+        "wilting" -> R.string.q_wilt
+        "maize_stripes" -> R.string.q_maize_stripes
+        "maize_whorl" -> R.string.q_maize_whorl
+        "tomato_fruit" -> R.string.q_tomato_fruit
+        "tomato_lower" -> R.string.q_tomato_lower
+        "bean_pods" -> R.string.q_bean_pods
+        "bean_pattern" -> R.string.q_bean_pattern
+        else -> error("Unknown question")
+    })
+    private fun answerText(answer: Answer): String = getString(when (answer) {
+        Answer.YES -> R.string.answer_yes
+        Answer.NO -> R.string.answer_no
+        Answer.UNSURE -> R.string.answer_unsure
+    })
+    private fun questionnaire(crop: Crop, questions: List<String>, answers: List<Answer>) {
+        if (answers.size == questions.size) { reviewObservation(crop, questions, answers); return }
+        screen("questionnaire", R.string.guided_questions) {
+            if (answers.isEmpty()) observe(crop) else questionnaire(crop, questions, answers.dropLast(1))
+        }
+        text(crop.name, 20, true)
+        text(getString(R.string.question_progress, answers.size + 1, questions.size), 14, true)
+        add(ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+            max = questions.size; progress = answers.size; contentDescription = getString(R.string.question_progress, answers.size + 1, questions.size)
+        })
+        text(questionText(questions[answers.size]), 24, true)
+        Answer.entries.forEach { answer -> button(answerText(answer)) { questionnaire(crop, questions, answers + answer) } }
+        text(getString(R.string.questionnaire_intro), 14)
+    }
+    private fun reviewObservation(crop: Crop, questions: List<String>, answers: List<Answer>) {
+        screen("review", R.string.review_observation) { questionnaire(crop, questions, answers.dropLast(1)) }
+        text(crop.name, 24, true)
+        text(getString(R.string.unconfirmed), 20, true)
         text(getString(R.string.model_unavailable))
-        text(getString(R.string.symptoms), 20, true)
-        val signs = listOf(R.string.spots, R.string.yellow, R.string.holes, R.string.wilt).map { id ->
-            CheckBox(this).apply { text = getString(id); minHeight = dp(48); panel.addView(this) }
+        val entries = Questionnaire.summarize(questions, answers).map { (id, answer) ->
+            getString(R.string.question_answer, questionText(id), answerText(answer))
         }
+        entries.forEach { text(it, 15) }
+        var saving = false
         button(R.string.save) {
-            val selected = signs.filter { it.isChecked }.joinToString(getString(R.string.separator)) { it.text.toString() }
-            lifecycleScope.launch {
-                try {
-                    db.observations().insert(Observation(crop = crop.name, signs = selected))
-                    toast(R.string.saved); history()
-                } catch (_: Exception) { toast(R.string.save_error) }
+            if (!saving) {
+                saving = true
+                val request = generation
+                lifecycleScope.launch {
+                    try {
+                        db.observations().insert(Observation(crop = crop.name, signs = entries.joinToString("\n")))
+                        if (generation == request) { toast(R.string.saved); history() }
+                    } catch (_: Exception) { saving = false; toast(R.string.save_error) }
+                }
             }
         }
         text(getString(R.string.no_treatments))
