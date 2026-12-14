@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "content_version": "0.1.0-draft",
+  "review_status": "UNVERIFIED",
+  "crops": [
+    {
+      "id": "maize",
+      "name": "Maize",
+      "translations": {
+        "en": {
+          "status": "DRAFT"
+        },
+        "sn": {
+          "status": "DRAFT",
+          "text": null
+        },
+        "nd": {
+          "status": "DRAFT",
+          "text": null
+        }
+      }
+    },
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "translations": {
+        "en": {
+          "status": "DRAFT"
+        },
+        "sn": {
+          "status": "DRAFT",
+          "text": null
+        },
+        "nd": {
+          "status": "DRAFT",
+          "text": null
+        }
+      }
+    },
+    {
+      "id": "beans",
+      "name": "Beans",
+      "translations": {
+        "en": {
+          "status": "DRAFT"
+        },
+        "sn": {
+          "status": "DRAFT",
+          "text": null
+        },
+        "nd": {
+          "status": "DRAFT",
+          "text": null
+        }
+      }
+    },
+    {
+      "id": "potato",
+      "name": "Potato",
+      "translations": {
+        "en": {
+          "status": "DRAFT"
+        },
+        "sn": {
+          "status": "DRAFT",
+          "text": null
+        },
+        "nd": {
+          "status": "DRAFT",
+          "text": null
+        }
+      }
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage",
+      "translations": {
+        "en": {
+          "status": "DRAFT"
+        },
+        "sn": {
+          "status": "DRAFT",
+          "text": null
+        },
+        "nd": {
+          "status": "DRAFT",
+          "text": null
+        }
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "maize_1",
+      "crop_id": "maize",
+      "name": "Maize streak disease",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "maize_2",
+      "crop_id": "maize",
+      "name": "Fall armyworm",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "maize_3",
+      "crop_id": "maize",
+      "name": "Northern leaf blight",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "maize_4",
+      "crop_id": "maize",
+      "name": "Nitrogen deficiency",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "tomato_1",
+      "crop_id": "tomato",
+      "name": "Early blight",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "tomato_2",
+      "crop_id": "tomato",
+      "name": "Late blight",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "tomato_3",
+      "crop_id": "tomato",
+      "name": "Bacterial wilt",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "tomato_4",
+      "crop_id": "tomato",
+      "name": "Whitefly",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "beans_1",
+      "crop_id": "beans",
+      "name": "Bean rust",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "beans_2",
+      "crop_id": "beans",
+      "name": "Anthracnose",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "beans_3",
+      "crop_id": "beans",
+      "name": "Bean common mosaic",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "beans_4",
+      "crop_id": "beans",
+      "name": "Aphids",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "potato_1",
+      "crop_id": "potato",
+      "name": "Late blight",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "potato_2",
+      "crop_id": "potato",
+      "name": "Early blight",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "potato_3",
+      "crop_id": "potato",
+      "name": "Bacterial wilt",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "potato_4",
+      "crop_id": "potato",
+      "name": "Potato tuber moth",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "cabbage_1",
+      "crop_id": "cabbage",
+      "name": "Black rot",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "cabbage_2",
+      "crop_id": "cabbage",
+      "name": "Diamondback moth",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "cabbage_3",
+      "crop_id": "cabbage",
+      "name": "Clubroot",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    },
+    {
+      "id": "cabbage_4",
+      "crop_id": "cabbage",
+      "name": "Aphids",
+      "verification": "UNVERIFIED",
+      "source": null,
+      "reviewer": null,
+      "symptoms": [],
+      "cultural": [],
+      "organic": [],
+      "chemical": {
+        "status": "UNVERIFIED",
+        "display_allowed": false,
+        "active_ingredient": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "product": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_16l": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "dose_ha": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "number_of_sprays": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "pre_harvest_interval": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "ppe": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST",
+        "restrictions": "TO BE VERIFIED BY AGRITEX / A QUALIFIED AGRONOMIST"
+      }
+    }
+  ]
+}

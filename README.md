@@ -1,7 +1,23 @@
 # FarmHandy | PlantDoctor
 
-Offline-first Android farmer handbook and plant health assistant for Zimbabwe. Repository: PlantDoctor; working product name: FarmHandy.
+Offline-first Android farmer handbook and plant health assistant for Zimbabwe.
 
-**Development status:** initial foundation, not approved for field use. No trained model, reviewed translations, audio, or approved chemical treatments are shipped yet. Never use prototype content as a diagnosis or prescription.
+**Prototype only.** No trained model, expert-approved prescriptions, reviewed translations or recorded audio are shipped. Do not use this prototype for field diagnoses or treatment decisions.
 
-Architecture: native Kotlin Android (minSdk 21), Room storage, TensorFlow Lite model planned, optional FastAPI/PostgreSQL backend. Core workflows remain offline. See `docs/architecture.md` for implementation scope and safety gates.
+## Run (Windows / Android Studio)
+Open the repository in Android Studio, install Android SDK 35 and use JDK 17. If Gradle is not installed, use Android Studio's Gradle integration or install Gradle 8.9 and run:
+```powershell
+gradle wrapper --gradle-version 8.9
+.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
+python tools/validate_content.py
+```
+Install the resulting debug APK on a test device. Release builds are deliberately disabled until reviewed content, translations, model and safety checks are complete.
+
+## Current implementation
+- Native Android app, API 21 minimum; English prototype UI.
+- Offline crop catalogue, guided symptom recording, camera/gallery photo preview, local history using Room.
+- Uncertainty-safe diagnosis contract: unavailable model yields no prediction; no chemical advice displayed.
+- Five-crop / 20-problem draft knowledge base, content validation, domain tests and CI definition.
+- Architecture and acceptance gates in docs/architecture.md.
+
+No internet permission is requested in this prototype. See the architecture document for deferred model, languages, audio, signed packs, expert queue, and backend.
