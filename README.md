@@ -46,3 +46,6 @@ See [restricted pilot benchmark](docs/stage7-pilot.md). This separate experiment
 
 ## Stage 8: Android research inference bench
 See [offline research testing](docs/stage8-android-research.md). Debug-only launcher and TensorFlow Lite runtime for the restricted bean pilot. No model bundled or farmer diagnosis enabled; requires trusted local model files and device validation.
+
+## Stage 9: research rejection experiment
+See [four-output reliability research](docs/stage9-reliability.md). Trains a source-only bean model with angular leaf spot and Fashion-MNIST non-plant proxy exclusions, validation-only abstention and held-out research metrics. No farmer-facing model or release approval.

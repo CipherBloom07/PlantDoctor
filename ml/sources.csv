@@ -8,3 +8,4 @@ CCMT Ghana,https://data.mendeley.com/datasets/bwh3zbpkpv/1,candidate_train_valid
 FieldMaizeLeaf-8,https://pmc.ncbi.nlm.nih.gov/articles/PMC13734969/,candidate_train_validation,CC_BY_4_0_DECLARED_REVIEW_REQUIRED,Maize fall armyworm northern leaf blight healthy and visual nitrogen stress; deficiency not lab confirmed
 Tomato disease Sichuan,https://pmc.ncbi.nlm.nih.gov/articles/PMC12553018/,candidate_train_validation,REVIEW_REQUIRED,527 bacterial wilt images reported; inspect archive rights and diagnosis evidence
 PlantVillage author mirror,https://huggingface.co/datasets/mohanty/PlantVillage,candidate_train_validation,CC_BY_SA_3_0_DECLARED_REVIEW_REQUIRED,Review licence obligations and actual image provenance; not local field test
+Fashion-MNIST,https://github.com/zalandoresearch/fashion-mnist,nonplant_proxy_research,UPSTREAM_MIT_DECLARED,28x28 grayscale fashion items only; not representative farm negative images
