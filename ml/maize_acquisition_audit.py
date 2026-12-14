@@ -6,6 +6,9 @@ import os
 import re
 import shutil
 import urllib.request
+import urllib.error
+import http.client
+import time
 import urllib.parse
 import zipfile
 from pathlib import Path
@@ -17,11 +20,27 @@ FILENAME="maize_streak_virus.zip"
 PINNED_MD5="39f75a5906d959d973fbfdcf0d69c204"
 LIMIT=600_000_000
 ALLOWED_LICENSES={"cc-by-4.0","cc0-1.0","cc-by-sa-4.0"}
-def get_json(url):
-    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"MundaWise-Research/1.0"}),timeout=90) as r:
-        raw=r.read(8*1024*1024+1)
-    if len(raw)>8*1024*1024: raise ValueError("Metadata too large")
-    return json.loads(raw)
+def get_json(url, attempts=8):
+    if attempts<1: raise ValueError("Invalid retry limit")
+    for attempt in range(attempts):
+        try:
+            req=urllib.request.Request(url,headers={"User-Agent":"MundaWise-Research/1.1","Accept":"application/json"})
+            with urllib.request.urlopen(req,timeout=90) as r:
+                raw=r.read(8*1024*1024+1)
+            if len(raw)>8*1024*1024: raise ValueError("Metadata too large")
+            return json.loads(raw)
+        except urllib.error.HTTPError as exc:
+            if exc.code not in {408,429,500,502,503,504} or attempt+1==attempts: raise
+            delay=min(2**(attempt+1),60)
+            retry=exc.headers.get("Retry-After","") if exc.headers else ""
+            if retry.isdigit(): delay=min(120,max(delay,int(retry)))
+            print(f"Metadata HTTP {exc.code}; retry {attempt+2}/{attempts}",flush=True)
+        except (OSError,http.client.HTTPException) as exc:
+            if attempt+1==attempts: raise
+            delay=min(2**(attempt+1),60)
+            print(f"Metadata {type(exc).__name__}; retry {attempt+2}/{attempts}",flush=True)
+        time.sleep(delay)
+    raise RuntimeError("Metadata retries exhausted")
 
 def select_yeesi(record):
     if str(record.get("id"))!=str(RECORD):

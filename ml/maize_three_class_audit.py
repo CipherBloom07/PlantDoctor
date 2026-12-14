@@ -108,6 +108,13 @@ def inspect(root):
                     d=hashlib.sha256(f"{im.width}x{im.height}:".encode())
                     d.update(im.tobytes());row["pixel_sha256"]=d.hexdigest()
                     by_pixels[row["pixel_sha256"]].append(row)
+                    small=im.convert("L").resize((9,8),Image.Resampling.LANCZOS)
+                    px=list(small.getdata())
+                    bits=0
+                    for y in range(8):
+                        for x in range(8):
+                            bits=(bits<<1)|int(px[y*9+x]>px[y*9+x+1])
+                    row["dhash64"]=f"{bits:016x}"
             except (OSError,ValueError,Image.DecompressionBombError):
                 row["status"]="WITHHELD_QUALITY"
                 issues[label]+=1
@@ -140,9 +147,14 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--cache",default="ml/data/maize/yeesi-cache")
     p.add_argument("--out",default="ml/data/maize/stage11c")
+    p.add_argument("--train-research",action="store_true",help="Explicit source-only experiment; no reviewed manifest or deployment")
     args=p.parse_args();out=Path(args.out)
     out.mkdir(parents=True,exist_ok=False)
-    meta=select_archives(get_json(f"https://zenodo.org/api/records/{RECORD}"))
+    try:
+        meta=select_archives(get_json(f"https://zenodo.org/api/records/{RECORD}"))
+    except Exception as exc:
+        (out/"failure.json").write_text(json.dumps({"status":"METADATA_FAILED","error":str(exc)[:400]},indent=2),encoding="utf-8")
+        raise
     # Separate temporary extraction; no images in CI artifacts.
     with tempfile.TemporaryDirectory(prefix="yeesi-",dir=out) as tmp:
         root=Path(tmp)
@@ -156,4 +168,7 @@ def main():
         # Local-only evidence index; source image paths are relative to class extraction.
         (out/"candidate_index.json").write_text(json.dumps(rows,indent=2),encoding="utf-8")
         print(json.dumps(report,indent=2),flush=True)
+        if args.train_research:
+            from train_yeesi_research import run
+            run(root,rows,report,out/"research-benchmark")
 if __name__=="__main__":main()

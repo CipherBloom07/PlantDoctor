@@ -61,3 +61,6 @@ See [bounded acquisition](docs/stage11b-acquisition.md). Automated catalogue dis
 
 ## Stage 11C: three-class maize candidate quality audit
 See [Stage 11C](docs/stage11c-maize-quality.md). YEESI healthy, MSV and FAW source archives are audited for image readability and exact duplicates. No images automatically approved or trained.
+
+## Stage 11D: conditional maize research benchmark
+See [Stage 11D](docs/stage11d-maize-research.md). Metadata retry recovery, heuristic duplicate grouping, and a separate source-only maize training benchmark conditional on successful acquisition and split coverage. No reviewed dataset gate changed; no farmer-facing model enabled.
