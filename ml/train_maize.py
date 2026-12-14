@@ -42,12 +42,13 @@ def main():
     test=splits["test"];truth=[y for _,y in test]
     q,qt=predict_tflite(folder/"int8.tflite",test)
     f,ft=predict_tflite(folder/"float.tflite",test)
+    float_val,_=predict_tflite(folder/"float.tflite",splits["validation"])
+    float_temp=calibrate(float_val,[y for _,y in splits["validation"]])
     report={"status":"RESEARCH_ONLY_NOT_APPROVED","crop":"maize","chosen":chosen,"labels":labels,
       "seed":SEED,"settings":vars(args),"tensorflow_version":tf.__version__,
       "manifest_sha256":digest(args.manifest),"validation_comparison":scores,
       "test_int8":evaluate(q,truth,labels,scores[chosen]["temperature"]),
-      "test_float":evaluate(f,truth,labels,calibrate(*predict_tflite(folder/"float.tflite",splits["validation"])[:1],
-                                                   [y for _,y in splits["validation"]])),
+      "test_float":evaluate(f,truth,labels,float_temp),
       "top1_agreement":float((q.argmax(1)==f.argmax(1)).mean()),
       "int8_latency":qt,"float_latency":ft,
       "limitations":["Public-source results are not Zimbabwe field performance",

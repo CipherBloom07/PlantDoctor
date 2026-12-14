@@ -52,6 +52,12 @@ def _md5(path):
         for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
     return h.hexdigest()
 
+def _sha256(path):
+    h=hashlib.sha256()
+    with Path(path).open("rb") as f:
+        for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+    return h.hexdigest()
+
 def _safe_name(name):
     base=Path(name.replace("\\","/")).name
     if not base or base in {".",".."} or ":" in base:
@@ -112,7 +118,7 @@ def download_file(source, file_id, output, max_bytes=1024**3, attempts=6, timeou
             if _md5(partial)!=match["md5"]:
                 raise ValueError("Downloaded archive failed Dataverse MD5 verification")
             os.replace(partial,target)
-            sha=hashlib.sha256(target.read_bytes()).hexdigest()
+            sha=_sha256(target)
             return {"status":"VERIFIED","path":str(target),"bytes":size,"md5":match["md5"],"sha256":sha}
         except urllib.error.HTTPError as exc:
             if exc.code not in {408,416,429,500,502,503,504}: raise

@@ -145,10 +145,12 @@ def export_review(review,root,output,labels_file):
     approved=[];withheld_source_test=0
     for row in rows:
         if row.get("review_status")!="APPROVED": continue
-        if row.get("source_split")=="test":
-            # Keep upstream source test images out of training/validation and out of the Zimbabwe field test.
+        if row.get("source_split")=="test" and not (row.get("country")=="ZW" and row.get("split")=="test" and row.get("field_image")=="true"):
+            # Keep non-Zimbabwe upstream test images outside the Zimbabwe field test and training data.
             withheld_source_test+=1
             continue
+        if row.get("source_split")=="test" and row.get("split")!="test":
+            raise ValueError("Original source test images cannot be reassigned to train or validation")
         if row.get("duplicate_of"): raise ValueError("Exact duplicate must be resolved before approval")
         if row.get("proposed_label") not in labels: raise ValueError("Approved row has invalid proposed maize label")
         item={"path":row["path"],"label":row["proposed_label"],"source":row["source_key"],

@@ -30,7 +30,6 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://zenodo.org/records/22162541",
       "reported_images": 3975,
-      "reported_archive_bytes": 28346784154,
       "classes": ["maize_healthy", "maize_fall_armyworm_damage", "maize_leaf_spot_unspecified", "maize_northern_leaf_blight", "maize_nitrogen_deficiency_visual", "maize_phosphorus_deficiency_visual", "maize_potassium_deficiency_visual", "maize_magnesium_deficiency_visual"],
       "status": "CANDIDATE_LARGE_ARCHIVE_NOT_DOWNLOADED",
       "limitations": ["26.4 GB archive", "One Bangladesh site, one season, one smartphone model", "Nutrient classes were visually labelled and not confirmed by soil or leaf-tissue analysis", "Do not use as Zimbabwe test set"]
