@@ -6,6 +6,10 @@ import os
 import shutil
 import tempfile
 import urllib.request
+import urllib.error
+import http.client
+import re
+import time
 import zipfile
 from pathlib import Path
 
@@ -50,7 +54,78 @@ def extract(archive, destination, split):
         raise ValueError("Archive missing expected source classes")
     return counts
 
-def acquire(root, archive_dir=None):
+def file_digest(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+def download(split, url, cache, attempts=8, timeout=60):
+    """Resume a pinned archive when the server supports Range; never trust partial data."""
+    size, digest = EXPECTED[split]
+    cache.mkdir(parents=True, exist_ok=True)
+    complete = cache / (split + ".zip")
+    partial = cache / (split + ".zip.part")
+    if complete.exists():
+        verify_archive(split, complete.stat().st_size, file_digest(complete))
+        print(f"{split}: using verified cached archive", flush=True)
+        return complete
+    for attempt in range(1, attempts + 1):
+        offset = partial.stat().st_size if partial.exists() else 0
+        if offset > size:
+            raise ValueError(f"{partial}: partial file exceeds expected size; inspect or rename it")
+        if offset == size:
+            verify_archive(split, offset, file_digest(partial))
+            os.replace(partial, complete)
+            return complete
+        headers = {"User-Agent":"MundaWise-Dataset/1.2", "Accept-Encoding":"identity"}
+        if offset:
+            headers["Range"] = f"bytes={offset}-"
+        print(f"{split}: attempt {attempt}/{attempts}, saved {offset:,}/{size:,} bytes", flush=True)
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                status = response.status
+                if status == 206:
+                    match = re.fullmatch(r"bytes (\d+)-(\d+)/(\d+)", response.headers.get("Content-Range", ""))
+                    if not match or int(match[1]) != offset or int(match[3]) != size or not offset <= int(match[2]) < size:
+                        raise ValueError("Invalid Content-Range; refusing to append")
+                    end = int(match[2]) + 1
+                    mode = "ab"
+                elif status == 200:
+                    if offset:
+                        print("Server ignored Range; restarting this archive.", flush=True)
+                    offset = 0
+                    end = size
+                    mode = "wb"
+                else:
+                    raise ValueError(f"Unexpected HTTP status {status}")
+                total = offset
+                last_report = total
+                with partial.open(mode) as out:
+                    while chunk := response.read1(128 * 1024):
+                        if total + len(chunk) > end:
+                            raise ValueError("Response exceeds expected archive range")
+                        out.write(chunk)
+                        total += len(chunk)
+                        if total-last_report >= 2*1024*1024 or total == size:
+                            out.flush()
+                            print(f"{split}: {total*100/size:.1f}% ({total:,}/{size:,} bytes)", flush=True)
+                            last_report = total
+                if total != size:
+                    raise EOFError("Transfer incomplete; saved bytes retained")
+            verify_archive(split, partial.stat().st_size, file_digest(partial))
+            os.replace(partial, complete)
+            return complete
+        except urllib.error.HTTPError as exc:
+            if exc.code not in {403,408,416,429,500,502,503,504}:
+                raise
+            print(f"{split}: HTTP {exc.code}; retrying from saved bytes", flush=True)
+        except (OSError, http.client.HTTPException, EOFError) as exc:
+            print(f"{split}: {type(exc).__name__}: {exc}; saved bytes retained", flush=True)
+        if attempt < attempts:
+            time.sleep(min(2**attempt, 30))
+    raise RuntimeError(f"{split}: retries exhausted; rerun command to resume from {partial}")
+
+def acquire(root, archive_dir=None, attempts=8, timeout=60):
     root = Path(root).resolve()
     root.mkdir(parents=True, exist_ok=True)
     target = root / "makerere"
@@ -60,27 +135,16 @@ def acquire(root, archive_dir=None):
         tmp = Path(tmp)
         extracted = tmp / "images"
         report = {"source":SOURCE,"mirror":MIRROR,"declared_license":"MIT","status":"QUARANTINED_NOT_REVIEWED","archives":{}}
-        for split, url in URLS.items():
-            archive = tmp / (split + ".zip")
-            sha = hashlib.sha256()
-            total = 0
-            print(f"Acquiring {split}.zip...", flush=True)
-            if archive_dir is None:
-                request = urllib.request.Request(url, headers={"User-Agent":"MundaWise-Dataset/1.1"})
-                stream = urllib.request.urlopen(request, timeout=120)
-            else:
-                stream = (Path(archive_dir) / (split + ".zip")).open("rb")
-            with stream as response, archive.open("xb") as out:
-                while chunk := response.read(1024 * 1024):
-                    total += len(chunk)
-                    if total > LIMIT:
-                        raise ValueError("Download exceeds configured limit")
-                    sha.update(chunk); out.write(chunk)
-            verify_archive(split, total, sha.hexdigest())
+        # Smaller archives first; completed downloads survive a later interruption.
+        for split in ("validation", "test", "train"):
+            url = URLS[split]
+            archive = download(split, url, root / ".makerere-downloads", attempts, timeout) if archive_dir is None else Path(archive_dir) / (split + ".zip")
+            total = archive.stat().st_size
+            digest = file_digest(archive)
+            verify_archive(split, total, digest)
             print(f"{split}: archive checksum PASS ({total:,} bytes)", flush=True)
             counts = extract(archive, extracted, split)
-            report["archives"][split] = {"url":url,"acquisition":"mirror" if archive_dir is None else "local_archive","sha256":sha.hexdigest(),"bytes":total,"counts":counts}
-            archive.unlink()
+            report["archives"][split] = {"url":url,"acquisition":"mirror" if archive_dir is None else "local_archive","sha256":digest,"bytes":total,"counts":counts}
         (extracted/"source_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
         os.rename(extracted, target)
     return report
@@ -89,5 +153,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default="ml/data")
     parser.add_argument("--archive-dir", help="Optional folder containing the three original ZIP archives")
+    parser.add_argument("--attempts", type=int, default=8)
+    parser.add_argument("--timeout", type=int, default=60)
     args = parser.parse_args()
-    print(json.dumps(acquire(args.root, args.archive_dir), indent=2))
+    if args.attempts < 1 or args.timeout < 1:
+        parser.error("attempts and timeout must be positive")
+    print(json.dumps(acquire(args.root, args.archive_dir, args.attempts, args.timeout), indent=2))
