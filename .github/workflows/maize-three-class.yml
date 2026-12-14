@@ -1,0 +1,30 @@
+name: MundaWise maize three-class quality audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ml/maize_three_class_audit.py'
+      - '.github/workflows/maize-three-class.yml'
+permissions:
+  contents: read
+concurrency:
+  group: maize-three-class-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.2.0
+      - run: python -m unittest discover -s tools -p 'test_maize_three_class.py'
+      - run: python ml/maize_three_class_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MundaWise-maize-three-class-coverage
+          path: ml/data/maize/stage11c/coverage.json
+          if-no-files-found: error
+          retention-days: 14

@@ -58,3 +58,6 @@ See [Maize Doctor dataset and training workflow](docs/stage11-maize.md). Public-
 
 ## Stage 11B: maize acquisition audit
 See [bounded acquisition](docs/stage11b-acquisition.md). Automated catalogue discovery and conditional single-archive MSV acquisition; reports only in public CI. No bulk dataset download or auto-approval.
+
+## Stage 11C: three-class maize candidate quality audit
+See [Stage 11C](docs/stage11c-maize-quality.md). YEESI healthy, MSV and FAW source archives are audited for image readability and exact duplicates. No images automatically approved or trained.
