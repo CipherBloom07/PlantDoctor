@@ -13,6 +13,19 @@ class ResearchMathTest {
         assertEquals(.5,scores[0],1e-9)
         assertEquals(1.0,scores.sum(),1e-9)
     }
+    @Test fun fourClassSoftmaxAndFrozenPolicy() {
+        assertEquals(1.0,ResearchMath.scores(doubleArrayOf(1.0,2.0,3.0,4.0),1.0).sum(),1e-9)
+        val p=ResearchPolicy(true,.8,.2)
+        assertEquals(0,p.decision(doubleArrayOf(.95,.02,.02,.01)))
+        assertEquals(1,p.decision(doubleArrayOf(.02,.95,.02,.01)))
+        assertEquals(-1,p.decision(doubleArrayOf(.01,.01,.97,.01)))
+        assertEquals(-1,p.decision(doubleArrayOf(.01,.01,.01,.97)))
+        assertEquals(-1,p.decision(doubleArrayOf(.49,.48,.02,.01)))
+        assertEquals(-1,ResearchPolicy(false,1.0,1.0).decision(doubleArrayOf(1.0,0.0,0.0,0.0)))
+    }
+    @Test(expected=IllegalArgumentException::class) fun invalidPolicyRejected() {
+        ResearchPolicy(true,Double.NaN,.2)
+    }
     @Test(expected=IllegalArgumentException::class) fun invalidQuantizationRejected() {
         ResearchMath.quantize(100,0f,0)
     }

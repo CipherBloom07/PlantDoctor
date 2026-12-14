@@ -79,7 +79,15 @@ class ResearchActivity : ComponentActivity() {
         lifecycleScope.launch {
             val result=try {
                 val r=withContext(Dispatchers.IO) { PilotRunner.run(contentResolver,manifest,model,photo) }
-                getString(R.string.research_result,r.scores[0],r.scores[1],r.milliseconds,r.bytes)
+                val header=getString(R.string.research_result,r.scores[0],r.scores[1])
+                val extra=if(r.scores.size==4) getString(R.string.research_extra,r.scores[2],r.scores[3]) else ""
+                val decision=when {
+                    !r.policyEnabled -> getString(R.string.research_policy_disabled)
+                    r.decision==0 -> getString(R.string.research_candidate_healthy)
+                    r.decision==1 -> getString(R.string.research_candidate_rust)
+                    else -> getString(R.string.research_abstain)
+                }
+                header+extra+"\n"+decision+"\n"+getString(R.string.research_timing,r.milliseconds,r.endToEndMs,r.bytes)
             } catch(e:kotlinx.coroutines.CancellationException) {
                 throw e
             } catch(e:Exception) {

@@ -13,10 +13,26 @@ internal object ResearchMath {
         return (value.toInt()-zero)*scale.toDouble()
     }
     fun scores(logits: DoubleArray, temperature: Double): DoubleArray {
-        require(logits.size == 2 && logits.all { it.isFinite() } && temperature.isFinite() && temperature in 0.25..8.0)
+        require(logits.size in listOf(2,4) && logits.all { it.isFinite() } && temperature.isFinite() && temperature in 0.25..8.0)
         val max = logits.maxOrNull()!!
         val e = logits.map { exp((it-max)/temperature) }
         val sum = e.sum()
         return e.map { it/sum }.toDoubleArray()
+    }
+}
+
+/** Mirrors the validation-frozen Python research rule; never a field diagnosis. */
+internal data class ResearchPolicy(val enabled: Boolean, val confidence: Double, val margin: Double) {
+    init {
+        require(confidence.isFinite() && confidence in 0.0..1.0)
+        require(margin.isFinite() && margin in 0.0..1.0)
+    }
+    fun decision(scores: DoubleArray): Int {
+        require(scores.size==4 && scores.all { it.isFinite() && it in 0.0..1.0 } &&
+            kotlin.math.abs(scores.sum()-1.0)<=1e-5)
+        val order=scores.indices.sortedByDescending { scores[it] }
+        val first=order[0]
+        return if(enabled && first in 0..1 && scores[first]>=confidence &&
+            scores[first]-scores[order[1]]>=margin) first else -1
     }
 }
