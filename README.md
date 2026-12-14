@@ -40,3 +40,6 @@ See [dataset acquisition and quarantine](docs/stage5-datasets.md). The Makerere 
 
 ## Stage 6: image review and dataset expansion
 See [local review workspace](docs/stage6-review.md). New candidate sources, local expert review UI, non-destructive inventory expansion and approved coverage audit. No automatic approval or real training.
+
+## Stage 7: public-source bean research pilot
+See [restricted pilot benchmark](docs/stage7-pilot.md). This separate experiment uses the original Makerere public source partitions for healthy bean vs bean rust. It does not certify labels or enable the app. The full approved dataset gate is unchanged. Public CI publishes research metrics only; local training also writes TFLite models.

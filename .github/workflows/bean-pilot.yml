@@ -1,0 +1,37 @@
+name: MundaWise public bean research pilot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ml/train_pilot.py'
+      - 'ml/pilot_data.py'
+      - '.github/workflows/bean-pilot.yml'
+permissions:
+  contents: read
+concurrency:
+  group: mundawise-bean-pilot-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      TF_NUM_INTRAOP_THREADS: "2"
+      TF_NUM_INTEROP_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r ml/requirements.txt
+      - run: python -m unittest discover -s tools -p 'test_pilot_data.py'
+      - run: python ml/train_pilot.py --download --out ml/runs/bean-pilot --epochs 6 --fine-tune 2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MundaWise-bean-pilot-research-report
+          path: |
+            ml/runs/bean-pilot/evaluation.json
+            ml/runs/bean-pilot/candidate_manifest.json
+          if-no-files-found: error
+          retention-days: 14
