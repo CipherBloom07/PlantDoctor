@@ -43,3 +43,6 @@ See [local review workspace](docs/stage6-review.md). New candidate sources, loca
 
 ## Stage 7: public-source bean research pilot
 See [restricted pilot benchmark](docs/stage7-pilot.md). This separate experiment uses the original Makerere public source partitions for healthy bean vs bean rust. It does not certify labels or enable the app. The full approved dataset gate is unchanged. Public CI publishes research metrics only; local training also writes TFLite models.
+
+## Stage 8: Android research inference bench
+See [offline research testing](docs/stage8-android-research.md). Debug-only launcher and TensorFlow Lite runtime for the restricted bean pilot. No model bundled or farmer diagnosis enabled; requires trusted local model files and device validation.
