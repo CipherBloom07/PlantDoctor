@@ -6,6 +6,7 @@ import java.util.UUID
 
 /** Uses only voices reported installed and not network-required by the device's TTS engine. */
 internal class OfflineSpeech(context:Context) {
+    private val appContext=context.applicationContext
     enum class Result { STARTED, PREPARING, UNAVAILABLE }
     @Volatile private var ready=false
     @Volatile private var initialized=false
@@ -14,7 +15,7 @@ internal class OfflineSpeech(context:Context) {
         if(value.isBlank() || value.length>TextToSpeech.getMaxSpeechInputLength()) return Result.UNAVAILABLE
         if(engine==null) {
             try {
-                engine=TextToSpeech(context.applicationContext) { status ->
+                engine=TextToSpeech(appContext) { status ->
                     ready=status==TextToSpeech.SUCCESS; initialized=true
                 }
             } catch (_:Exception) { return Result.UNAVAILABLE }

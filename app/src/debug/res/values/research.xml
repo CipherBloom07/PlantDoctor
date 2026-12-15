@@ -1,23 +1,23 @@
 <resources>
-    <string name="research_launcher">MundaWise Research</string>
-    <string name="research_warning">RESEARCH ONLY — NOT A DIAGNOSIS. These limited bean, maize and tomato benchmarks may misclassify unrelated images. Selecting a crop model does not verify the crop in the photo. Even an accepted research candidate is not a confirmed diagnosis. Do not use scores for treatment or field decisions. Import only models you built yourself or obtained from a trusted research source. A checksum is not a signature.</string>
-    <string name="research_manifest">1. Select candidate_manifest.json</string>
-    <string name="research_model">2. Select int8.tflite</string>
-    <string name="research_photo">3. Select a test photograph</string>
-    <string name="research_run">Run offline research test</string>
-    <string name="research_ready">Select all three files to run a test. No files are copied permanently or uploaded.</string>
-    <string name="research_selected">%1$s selected</string>
-    <string name="research_running">Running research inference on CPU…</string>
-    <string name="research_failed">Research test refused or failed: %1$s</string>
-    <string name="research_result">Research scores only (not probabilities of disease in the field)\nHealthy bean: %1$.3f\nBean rust: %2$.3f</string>
-    <string name="research_extra">\nAngular leaf spot exclusion: %1$.3f\nNon-plant proxy: %2$.3f</string>
-    <string name="research_policy_disabled">Unable to diagnose — no enabled validation policy. All predictions withheld.</string>
-    <string name="research_abstain">Unable to diagnose — research policy abstained.</string>
-    <string name="research_candidate_healthy">Research candidate: healthy bean. Not a diagnosis.</string>
-    <string name="research_candidate_rust">Research candidate: bean rust. Not a diagnosis.</string>
-    <string name="research_timing">Interpreter invoke: %1$.1f ms\nFile read, preparation and inference: %2$.1f ms\nModel: %3$d bytes\nNo general plant-presence or unknown-class validation.</string>
-    <string name="research_maize_result">Maize research scores only\nHealthy maize: %1$.3f\nMaize streak virus: %2$.3f\nFall armyworm damage: %3$.3f</string>
-    <string name="research_maize_withheld">Unable to diagnose — maize model has no validated rejection policy. All diagnostic predictions withheld. Scores do not confirm a pest or disease.</string>
-    <string name="research_tomato_result">Tomato research scores only\nHealthy tomato: %1$.3f\nEarly blight: %2$.3f\nLate blight: %3$.3f</string>
-    <string name="research_tomato_withheld">Unable to diagnose — tomato model has no validated rejection policy. All diagnostic predictions withheld. Scores do not confirm a disease.</string>
+    <string translatable="false" name="research_launcher">MundaWise Research</string>
+    <string translatable="false" name="research_warning">RESEARCH ONLY — NOT A DIAGNOSIS. These limited bean, maize and tomato benchmarks may misclassify unrelated images. Selecting a crop model does not verify the crop in the photo. Even an accepted research candidate is not a confirmed diagnosis. Do not use scores for treatment or field decisions. Import only models you built yourself or obtained from a trusted research source. A checksum is not a signature.</string>
+    <string translatable="false" name="research_manifest">1. Select candidate_manifest.json</string>
+    <string translatable="false" name="research_model">2. Select int8.tflite</string>
+    <string translatable="false" name="research_photo">3. Select a test photograph</string>
+    <string translatable="false" name="research_run">Run offline research test</string>
+    <string translatable="false" name="research_ready">Select all three files to run a test. No files are copied permanently or uploaded.</string>
+    <string translatable="false" name="research_selected">%1$s selected</string>
+    <string translatable="false" name="research_running">Running research inference on CPU…</string>
+    <string translatable="false" name="research_failed">Research test refused or failed: %1$s</string>
+    <string translatable="false" name="research_result">Research scores only (not probabilities of disease in the field)\nHealthy bean: %1$.3f\nBean rust: %2$.3f</string>
+    <string translatable="false" name="research_extra">\nAngular leaf spot exclusion: %1$.3f\nNon-plant proxy: %2$.3f</string>
+    <string translatable="false" name="research_policy_disabled">Unable to diagnose — no enabled validation policy. All predictions withheld.</string>
+    <string translatable="false" name="research_abstain">Unable to diagnose — research policy abstained.</string>
+    <string translatable="false" name="research_candidate_healthy">Research candidate: healthy bean. Not a diagnosis.</string>
+    <string translatable="false" name="research_candidate_rust">Research candidate: bean rust. Not a diagnosis.</string>
+    <string translatable="false" name="research_timing">Interpreter invoke: %1$.1f ms\nFile read, preparation and inference: %2$.1f ms\nModel: %3$d bytes\nNo general plant-presence or unknown-class validation.</string>
+    <string translatable="false" name="research_maize_result">Maize research scores only\nHealthy maize: %1$.3f\nMaize streak virus: %2$.3f\nFall armyworm damage: %3$.3f</string>
+    <string translatable="false" name="research_maize_withheld">Unable to diagnose — maize model has no validated rejection policy. All diagnostic predictions withheld. Scores do not confirm a pest or disease.</string>
+    <string translatable="false" name="research_tomato_result">Tomato research scores only\nHealthy tomato: %1$.3f\nEarly blight: %2$.3f\nLate blight: %3$.3f</string>
+    <string translatable="false" name="research_tomato_withheld">Unable to diagnose — tomato model has no validated rejection policy. All diagnostic predictions withheld. Scores do not confirm a disease.</string>
 </resources>
