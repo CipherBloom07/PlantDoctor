@@ -92,7 +92,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         speech = OfflineSpeech(this)
         db = Room.databaseBuilder(applicationContext, FarmDatabase::class.java, "farmhandy.db")
-            .addMigrations(FarmMigrations.FROM_1_TO_2).build()
+            .addMigrations(FarmMigrations.FROM_1_TO_2,SyncMigration.FROM_2_TO_3).build()
         crops = Catalogue.read(this)
         window.statusBarColor = Color.rgb(23, 66, 45)
         window.navigationBarColor = Color.rgb(23, 66, 45)
@@ -229,6 +229,7 @@ class MainActivity : ComponentActivity() {
     private fun farmRecords() {
         screen("farms",R.string.farm_records)
         text(getString(R.string.farm_local_notice),14)
+        button(R.string.sync_title){syncScreen()}
         button(R.string.farm_add){farmForm(null)}
         val request=generation
         lifecycleScope.launch {
@@ -237,6 +238,50 @@ class MainActivity : ComponentActivity() {
             if(list.isEmpty())text(getString(R.string.farm_none))
             list.forEach { farm ->
                 card(farm.name,farm.location.ifBlank{getString(R.string.farm_no_location)},R.drawable.ic_leaf){farmDetails(farm.id)}
+            }
+        }
+    }
+    private fun syncScreen() {
+        screen("sync",R.string.sync_title){farmRecords()}
+        text(getString(R.string.sync_notice),15)
+        val request=generation
+        lifecycleScope.launch {
+            val binding=try{db.sync().binding()}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){farmReadError(request);return@launch}
+            if(generation!=request)return@launch
+            val endpoint=formInput(R.string.sync_endpoint,binding?.endpoint.orEmpty(),256)
+            endpoint.inputType=android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+            endpoint.isEnabled=binding==null
+            if(binding!=null)text(getString(R.string.sync_bound,binding.accountId),13)
+            val token=formInput(R.string.sync_token,limit=100)
+            token.inputType=android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+            token.isSaveEnabled=false
+            if(android.os.Build.VERSION.SDK_INT>=26)token.importantForAutofill=View.IMPORTANT_FOR_AUTOFILL_NO
+            val consent=CheckBox(this@MainActivity).apply{setText(R.string.sync_consent);isChecked=false;add(this)}
+            val status=label(getString(R.string.sync_idle),14);add(status)
+            var running=false
+            button(R.string.sync_run) {
+                if(running)return@button
+                if(!consent.isChecked){toast(R.string.sync_consent_required);return@button}
+                val url=endpoint.text.toString()
+                val credential=token.text.toString().trim()
+                if(credential.isBlank()){toast(R.string.sync_input_error);return@button}
+                token.text.clear()
+                running=true
+                status.setText(R.string.sync_running)
+                lifecycleScope.launch {
+                    val result=try {
+                        val r=zw.farmhandy.plantdoctor.sync.FarmSync(db).run(url,credential,binding==null)
+                        getString(if(r.more)R.string.sync_more else R.string.sync_success,r.pushed,r.pulled)
+                    }catch(e:kotlinx.coroutines.CancellationException){throw e}
+                    catch(_:zw.farmhandy.plantdoctor.sync.SyncConflict){getString(R.string.sync_conflict)}
+                    catch(e:zw.farmhandy.plantdoctor.sync.SyncHttpError){
+                        if(e.status==409)getString(R.string.sync_conflict)
+                        else getString(R.string.sync_http_error,e.status)
+                    }catch(_:IllegalArgumentException){getString(R.string.sync_input_error)}
+                    catch(_:Exception){getString(R.string.sync_failed)}
+                    running=false
+                    if(generation==request){status.text=result;endpoint.isEnabled=false}
+                }
             }
         }
     }

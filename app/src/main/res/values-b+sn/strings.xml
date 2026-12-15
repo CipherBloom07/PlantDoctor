@@ -120,7 +120,7 @@
     <string name="history_language_note">Zvawakachengeta zvinoramba zviri mumutauro wazvakanyorwa nawo.</string>
     <string name="farm_records">Zvinyorwa zvepurazi</string>
     <string name="farm_records_desc">Chengeta mapurazi, minda nemabasa pasina indaneti</string>
-    <string name="farm_local_notice">Zvinyorwa zvinoramba pamudziyo uyu. Kutumira kana kubatanidza mashoko neindaneti hakusati kwavapo.</string>
+    <string name="farm_local_notice">Zvinyorwa zvinoramba pamudziyo kusvikira wabvumira kutumira mashoko ekuedza. Kubudisa zvinyorwa hakusati kwavapo.</string>
     <string name="farm_add">Nyoresa purazi</string>
     <string name="farm_edit">Gadzirisa purazi</string>
     <string name="farm_name">Zita repurazi</string>
@@ -160,4 +160,20 @@
     <string name="link_field_optional">Batanidza zvawaona nemunda (hazvimanikidzwi)</string>
     <string name="link_field_choose">Sarudza munda</string>
     <string name="field_unlinked">Hapana munda wakabatanidzwa</string>
+    <string name="sync_title">Kubatanidza neindaneti (kuedza)</string>
+    <string name="sync_notice">Kutumira nokutora zvinyorwa zvemapurazi, minda nemabasa kana wasarudza. Mifananidzo nezvakaonekwa pazvirimwa hazvitumirwi. Shandisa mashoko ekufungidzira chete. Kekutanga mudziyo unobatanidzwa neseva neakaundi imwe chete. Hapana kuchinja akaundi kana kutumira zvega.</string>
+    <string name="sync_endpoint">Kero yeHTTPS yeseva</string>
+    <string name="sync_token">Kiyi yeakaundi (haichengetwi)</string>
+    <string name="sync_bound">Akaundi yakabatanidzwa: %1$s</string>
+    <string name="sync_consent">Ndinobvumira kutumira nokutora zvinyorwa zvose zvemapurazi, minda nemabasa zveakaundi iyi.</string>
+    <string name="sync_consent_required">Tanga wabvumira kubatanidza mashoko.</string>
+    <string name="sync_idle">Hakusi kushanda</string>
+    <string name="sync_run">Batanidza mashoko izvozvi</string>
+    <string name="sync_running">Mashoko ari kubatanidzwa; zvinyorwa zvemudziyo zviripo.</string>
+    <string name="sync_success">Zvapedzwa: %1$d zvinyorwa zvabvumwa, %2$d shanduko dzagadziriswa.</string>
+    <string name="sync_more">Zvambomira: %1$d zvinyorwa zvabvumwa, %2$d shanduko dzagadziriswa. Edzazve.</string>
+    <string name="sync_conflict">Zvambomira nekuda kwezvinyorwa zvisingaenderani. Zvinyorwa zvemudziyo zvachengetwa; bvunza mugadziri wechirongwa. Hapana zvatsiviwa zvega.</string>
+    <string name="sync_http_error">Seva yadzosa HTTP %1$d. Edzazve neakaundi neseva imwe chete.</string>
+    <string name="sync_input_error">Tarisa kero yeHTTPS, kiyi neakaundi yakabatanidzwa.</string>
+    <string name="sync_failed">Hazvina kupera. Zvinyorwa zvemudziyo nezvakamirira zvachengetwa.</string>
 </resources>

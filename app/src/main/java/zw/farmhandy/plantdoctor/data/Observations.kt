@@ -19,8 +19,9 @@ interface ObservationDao {
     suspend fun forField(id:String):List<Observation>
     @Query("DELETE FROM observations") suspend fun clear()
 }
-@Database(entities = [Observation::class,FarmProfile::class,FarmField::class,FarmActivity::class], version = 2, exportSchema = false)
+@Database(entities = [Observation::class,FarmProfile::class,FarmField::class,FarmActivity::class,SyncBinding::class,SyncShadow::class,SyncOutbox::class], version = 3, exportSchema = false)
 abstract class FarmDatabase : RoomDatabase() {
     abstract fun observations(): ObservationDao
     abstract fun farms(): FarmDao
+    abstract fun sync(): SyncDao
 }

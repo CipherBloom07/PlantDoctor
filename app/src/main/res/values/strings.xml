@@ -120,7 +120,7 @@
     <string name="history_language_note">Saved observations remain in the language in which they were recorded.</string>
     <string name="farm_records">Farm records</string>
     <string name="farm_records_desc">Manage farms, fields and activities offline</string>
-    <string name="farm_local_notice">Records stay on this device. Cloud synchronization and export are not enabled yet.</string>
+    <string name="farm_local_notice">Records stay on this device unless you explicitly authorize development cloud sync. Export is not enabled yet.</string>
     <string name="farm_add">Register farm</string>
     <string name="farm_edit">Edit farm</string>
     <string name="farm_name">Farm name</string>
@@ -160,4 +160,20 @@
     <string name="link_field_optional">Link this observation to a field (optional)</string>
     <string name="link_field_choose">Choose farm field</string>
     <string name="field_unlinked">No field linked</string>
+    <string name="sync_title">Cloud sync (development)</string>
+    <string name="sync_notice">Optional manual synchronization of all farm profiles, fields and activity notes. Photos and plant observations are never sent. Use fictional data only. First use permanently binds this local database to one server and account in this prototype. No account switching or automatic sync.</string>
+    <string name="sync_endpoint">HTTPS server origin</string>
+    <string name="sync_token">Account bearer credential (not saved)</string>
+    <string name="sync_bound">Bound account: %1$s</string>
+    <string name="sync_consent">I authorize sending and retrieving all farm, field and activity records for this account.</string>
+    <string name="sync_consent_required">Confirm consent before synchronizing.</string>
+    <string name="sync_idle">Not running</string>
+    <string name="sync_run">Synchronize now</string>
+    <string name="sync_running">Synchronizing — local records remain available.</string>
+    <string name="sync_success">Sync complete: %1$d writes acknowledged, %2$d change events processed.</string>
+    <string name="sync_more">Sync paused at batch limit: %1$d writes acknowledged, %2$d events processed. Run again.</string>
+    <string name="sync_conflict">Synchronization stopped because of conflicting records. Local records retained; review both copies with the development operator. No automatic overwrite.</string>
+    <string name="sync_http_error">Server returned HTTP %1$d. Retry only with the same account and server.</string>
+    <string name="sync_input_error">Check HTTPS address, credential and account binding.</string>
+    <string name="sync_failed">Sync could not finish. Local records and pending retry retained.</string>
 </resources>

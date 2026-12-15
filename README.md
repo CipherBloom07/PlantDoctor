@@ -85,3 +85,6 @@ See [Stage 15](docs/stage15-farm-records.md). Offline farms, fields, activity lo
 
 ## Stage 16: FastAPI/PostgreSQL sync foundation
 See [development backend and sync protocol](docs/stage16-backend.md). Account-scoped farm/field/activity mutations, idempotent retries, revision conflicts, atomic batches and cursor-based change feed. Disposable PostgreSQL CI; no deployment or Android cloud sync enabled.
+
+## Stage 16B: manual Android development sync
+See [Stage 16B](docs/stage16b-android-sync.md). Explicit consent, HTTPS-only transport, persistent mutation retry and account/server binding. Conflict stops without overwriting local data. No live server configured; fictional data only.
