@@ -82,3 +82,6 @@ See [Stage 14](docs/stage14-language.md). Persistent English/Shona draft interfa
 
 ## Stage 15: local farm records
 See [Stage 15](docs/stage15-farm-records.md). Offline farms, fields, activity logs and optional field-linked observations. Non-destructive Room migration v1 to v2. No cloud synchronization or account system enabled.
+
+## Stage 16: FastAPI/PostgreSQL sync foundation
+See [development backend and sync protocol](docs/stage16-backend.md). Account-scoped farm/field/activity mutations, idempotent retries, revision conflicts, atomic batches and cursor-based change feed. Disposable PostgreSQL CI; no deployment or Android cloud sync enabled.

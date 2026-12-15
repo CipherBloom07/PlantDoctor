@@ -11,3 +11,6 @@ __pycache__/
 ml/data/
 ml/runs/
 ml/.venv/
+
+backend/.venv/
+backend/.env
