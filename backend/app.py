@@ -10,7 +10,7 @@ from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
 from psycopg.types.json import Jsonb
 import psycopg
 from .contracts import PushRequest
-from .db import connect
+from .db import connect_api
 
 app=FastAPI(title="MundaWise development sync",version="0.1.0",docs_url=None,redoc_url=None,openapi_url=None)
 bearer=HTTPBearer(auto_error=False)
@@ -66,6 +66,7 @@ def account(conn,token_hash,lock=False):
     sql="SELECT id,last_cursor FROM mw_accounts WHERE token_hash=%s AND active=true"
     row=conn.execute(sql+(" FOR UPDATE" if lock else ""),(token_hash,)).fetchone()
     if row is None:raise HTTPException(401,"Invalid account credential",headers={"WWW-Authenticate":"Bearer"})
+    conn.execute("SELECT set_config('mundawise.owner_id',%s,true)",(str(row["id"]),))
     return row
 
 def request_hash(m):
@@ -77,17 +78,18 @@ def parent(conn,owner,kind,rid):
 
 @app.get("/healthz")
 def health():
-    with connect() as conn:conn.execute("SELECT 1 FROM mw_accounts LIMIT 1")
+    with connect_api('farm') as conn:conn.execute("SELECT id FROM mw_accounts LIMIT 1")
+    with connect_api('staff') as conn:conn.execute("SELECT 1 FROM mw_content_reviews LIMIT 1")
     return {"status":"ok","service":"mundawise-sync","environment":"development"}
 @app.get("/v1/account")
 def me(token:Annotated[str,Depends(credential)]):
-    with connect() as conn:
+    with connect_api('farm') as conn:
         row=account(conn,token)
         return {"account_id":str(row["id"]),"server_cursor":row["last_cursor"]}
 @app.post("/v1/sync/push")
 def push(body:PushRequest,token:Annotated[str,Depends(credential)]):
     # Entire batch is atomic. Per-account lock makes cursor assignment commit-ordered.
-    with connect() as conn:
+    with connect_api('farm') as conn:
         owner=account(conn,token,lock=True)
         aid=owner["id"];cursor=owner["last_cursor"];results=[]
         for m in body.changes:
@@ -123,7 +125,7 @@ def push(body:PushRequest,token:Annotated[str,Depends(credential)]):
         return {"results":results,"server_cursor":cursor}
 @app.get("/v1/sync/pull")
 def pull(token:Annotated[str,Depends(credential)],after:Annotated[int,Query(ge=0,le=2**53-1)]=0,limit:Annotated[int,Query(ge=1,le=100)]=50):
-    with connect() as conn:
+    with connect_api('farm') as conn:
         # Same account lock for a consistent page and cursor ceiling.
         owner=account(conn,token,lock=True)
         if after>owner["last_cursor"]:raise HTTPException(409,{"code":"CURSOR_AHEAD"})

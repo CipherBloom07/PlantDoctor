@@ -9,7 +9,7 @@ from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
 from fastapi.responses import FileResponse
 from pydantic import BaseModel,ConfigDict,Field,StringConstraints,HttpUrl,field_validator
 from psycopg.types.json import Jsonb
-from .db import connect
+from .db import connect_api
 
 router=APIRouter()
 security=HTTPBearer(auto_error=False)
@@ -44,7 +44,7 @@ def credential(auth:Annotated[HTTPAuthorizationCredentials|None,Depends(security
         raise HTTPException(401,"Staff credential required")
     return hashlib.sha256(auth.credentials.encode()).hexdigest()
 def staff(conn,token,roles):
-    row=conn.execute("SELECT id,label,role FROM mw_staff WHERE token_hash=%s AND active=true FOR SHARE",(token,)).fetchone()
+    row=conn.execute("SELECT id,label,role FROM mw_staff WHERE token_hash=%s AND active=true",(token,)).fetchone()
     if row is None:raise HTTPException(401,"Invalid staff credential")
     if row["role"] not in roles:raise HTTPException(403,"Role not authorized")
     return row
@@ -67,10 +67,10 @@ def script():return FileResponse(PORTAL/"app.js",media_type="application/javascr
 def style():return FileResponse(PORTAL/"style.css",media_type="text/css",headers={"X-Content-Type-Options":"nosniff"})
 @router.get("/v1/staff/me")
 def me(token:Annotated[str,Depends(credential)]):
-    with connect() as conn:return staff(conn,token,{"admin","expert"})
+    with connect_api('staff') as conn:return staff(conn,token,{"admin","expert"})
 @router.get("/v1/staff/reviews")
 def listing(token:Annotated[str,Depends(credential)],status:Literal["draft","submitted","reviewed","returned"]|None=None,offset:Annotated[int,Query(ge=0,le=100000)]=0):
-    with connect() as conn:
+    with connect_api('staff') as conn:
         s=staff(conn,token,{"admin","expert"})
         if s["role"]=="expert":
             rows=conn.execute("SELECT * FROM mw_content_reviews WHERE status IN ('submitted','reviewed','returned') AND (%s::text IS NULL OR status=%s) ORDER BY updated_at DESC,id LIMIT 50 OFFSET %s",(status,status,offset)).fetchall()
@@ -79,14 +79,14 @@ def listing(token:Annotated[str,Depends(credential)],status:Literal["draft","sub
         return {"items":[result(r) for r in rows],"next_offset":offset+50 if len(rows)==50 else None}
 @router.post("/v1/staff/reviews",status_code=201)
 def create(body:Draft,token:Annotated[str,Depends(credential)]):
-    with connect() as conn:
+    with connect_api('staff') as conn:
         s=staff(conn,token,{"admin"});rid=uuid4()
         row=conn.execute("INSERT INTO mw_content_reviews(id,problem_id,title,body,source_url,status,revision,author_id) VALUES (%s,%s,%s,%s,%s,'draft',1,%s) RETURNING *",(rid,body.problem_id,body.title,body.body,str(body.source_url),s["id"])).fetchone()
         audit(conn,rid,s["id"],"created",1,body.model_dump(mode="json"))
         return result(row)
 @router.put("/v1/staff/reviews/{rid}")
 def edit(rid:UUID,body:Edit,token:Annotated[str,Depends(credential)]):
-    with connect() as conn:
+    with connect_api('staff') as conn:
         s=staff(conn,token,{"admin"});old=fetch_review(conn,rid,body.expected_revision)
         if old["status"] not in {"draft","returned"}:raise HTTPException(409,"Only draft or returned content can be edited")
         row=conn.execute("UPDATE mw_content_reviews SET problem_id=%s,title=%s,body=%s,source_url=%s,status='draft',revision=revision+1,author_id=%s,reviewer_id=NULL,review_note=NULL,updated_at=now() WHERE id=%s RETURNING *",(body.problem_id,body.title,body.body,str(body.source_url),s["id"],rid)).fetchone()
@@ -94,7 +94,7 @@ def edit(rid:UUID,body:Edit,token:Annotated[str,Depends(credential)]):
         return result(row)
 @router.post("/v1/staff/reviews/{rid}/submit")
 def submit(rid:UUID,body:Submit,token:Annotated[str,Depends(credential)]):
-    with connect() as conn:
+    with connect_api('staff') as conn:
         s=staff(conn,token,{"admin"});old=fetch_review(conn,rid,body.expected_revision)
         if old["status"]!="draft":raise HTTPException(409,"Draft required")
         row=conn.execute("UPDATE mw_content_reviews SET status='submitted',revision=revision+1,updated_at=now() WHERE id=%s RETURNING *",(rid,)).fetchone()
@@ -102,7 +102,7 @@ def submit(rid:UUID,body:Submit,token:Annotated[str,Depends(credential)]):
         return result(row)
 @router.post("/v1/staff/reviews/{rid}/decision")
 def decide(rid:UUID,body:Decision,token:Annotated[str,Depends(credential)]):
-    with connect() as conn:
+    with connect_api('staff') as conn:
         s=staff(conn,token,{"expert"});old=fetch_review(conn,rid,body.expected_revision)
         if old["status"]!="submitted" or s["id"]==old["author_id"]:raise HTTPException(409,"Independent submitted review required")
         row=conn.execute("UPDATE mw_content_reviews SET status=%s,reviewer_id=%s,review_note=%s,revision=revision+1,updated_at=now() WHERE id=%s RETURNING *",(body.decision,s["id"],body.note,rid)).fetchone()
@@ -110,7 +110,7 @@ def decide(rid:UUID,body:Decision,token:Annotated[str,Depends(credential)]):
         return result(row)
 @router.get("/v1/staff/reviews/{rid}/audit")
 def history(rid:UUID,token:Annotated[str,Depends(credential)],offset:Annotated[int,Query(ge=0,le=100000)]=0):
-    with connect() as conn:
+    with connect_api('staff') as conn:
         s=staff(conn,token,{"admin","expert"})
         row=conn.execute("SELECT status FROM mw_content_reviews WHERE id=%s",(rid,)).fetchone()
         if not row or (s["role"]=="expert" and row["status"]=="draft"):raise HTTPException(404,"Review not found")

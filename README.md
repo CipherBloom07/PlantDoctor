@@ -104,3 +104,5 @@ Stage 19C separates known-exclusion training from missing unseen-disease evaluat
 
 ## Stage 20A: performance and privacy hardening
 See [Stage 20](docs/stage20-performance.md). Bounded thumbnail decode and sync scans, shared Room instance, APK size report, ADB cold-launch measurement and redacted validation errors. No physical-device performance claims.
+
+Stage 20B adds restricted farm/staff PostgreSQL runtime roles and transaction-scoped farm RLS, with limited-login tests. Enable the restricted DB guard for deployment; see Stage 20 docs.
