@@ -19,7 +19,9 @@ METADATA={
 "leaf_grouping/leaf-map.json":"3b4b253683c6911744959a3870a92509b1faa1ee34e9f8585e21d0fe6337a25b"}
 CLASSES={"Tomato___healthy":0,"Tomato___Early_blight":1,"Tomato___Late_blight":2,
 "Tomato___Bacterial_spot":3,"Tomato___Leaf_Mold":4,"Tomato___Septoria_leaf_spot":5,
-"Potato___healthy":6,"Corn_(maize)___healthy":6}
+"Potato___healthy":6}
+# Stage 19A failed before training: maize healthy had <5 mapped training groups.
+# Potato met the original per-class floors. Do not relax grouping or sample floors.
 LABELS=["tomato_healthy","tomato_1","tomato_2","bacterial_spot_exclusion","leaf_mold_exclusion","septoria_exclusion","other_crop_proxy"]
 UNSEEN={"Tomato___Target_Spot","Tomato___Tomato_mosaic_virus"}
 SEED=2026
@@ -41,6 +43,15 @@ def select_rows(train,test,leafmap):
     for r in rows:bygroup[r["group"]].append(r)
     conflicts={g for g,rs in bygroup.items() if len({(r["class"],r["original_split"]) for r in rs})>1}
     return [r for r in rows if r["group"] not in conflicts],{"missing_groups":missing,"conflicting_group_images":sum(len(bygroup[g]) for g in conflicts)}
+
+def coverage_by_source(rows):
+    report={}
+    for cls in sorted(set(CLASSES)|UNSEEN):
+        report[cls]={}
+        for split in ("train","test"):
+            matching=[r for r in rows if r["class"]==cls and r["original_split"]==split]
+            report[cls][split]={"images":len(matching),"leaf_groups":len({r["group"] for r in matching})}
+    return report
 
 def partition(rows):
     rng=random.Random(SEED);splits={s:[] for s in ("train","validation","test")}
@@ -64,8 +75,10 @@ def partition(rows):
     for cls in sorted(UNSEEN):
         pool=sorted([r for r in rows if r["class"]==cls],key=lambda r:r["path"])
         if any(r["original_split"]!="test" for r in pool):raise ValueError("Unseen class leaked")
+        # Do not turn very small groups into evidence of reliable rejection.
+        if len(pool)<20:continue
         rng.shuffle(pool);unseen.extend((r["file"],cls) for r in pool[:100])
-    if not unseen:raise ValueError("No unseen disease challenge")
+    if not unseen:raise ValueError("No unseen disease challenge meeting 20-image floor")
     return splits,groups,unseen
 
 def main():
@@ -79,12 +92,24 @@ def main():
     base=f"{REPO}/resolve/{REVISION}"
     data={p:fetch(base+"/"+p,20*1024*1024,h) for p,h in METADATA.items()}
     rows,audit=select_rows(data["splits/color_train.txt"].decode().splitlines(),data["splits/color_test.txt"].decode().splitlines(),json.loads(data["leaf_grouping/leaf-map.json"]))
+    preflight={"source_revision":REVISION,"group_audit":audit,"source_coverage":coverage_by_source(rows),
+        "maize_proxy_withheld":"Stage 19A had insufficient mapped training leaf groups",
+        "scope":"metadata only, before image quality and duplicate checks"}
+    (out/"preflight.json").write_text(json.dumps(preflight,indent=2),encoding="utf-8")
+    print("METADATA PREFLIGHT:",json.dumps(preflight),flush=True)
+    # The same deterministic partition and floors must pass before a multi-GB download.
+    partition([dict(r,file=Path(r["path"])) for r in rows])
     path=archive(REVISION,ARCHIVE_BYTES,ARCHIVE_SHA,Path(args.cache))
     with tempfile.TemporaryDirectory(prefix="tomato-reliability-") as tmp:
         clean,quality=extract_selected(path,rows,Path(tmp)/"images")
+        postflight={"source_coverage":coverage_by_source(clean),"quality":quality}
+        (out/"postflight.json").write_text(json.dumps(postflight,indent=2),encoding="utf-8")
+        print("IMAGE AUDIT:",json.dumps(postflight),flush=True)
         splits,groups,unseen=partition(clean)
         coverage={"source_revision":REVISION,"archive_sha256":ARCHIVE_SHA,"group_audit":audit,"quality":quality,
-                  "counts":{s:dict(Counter(g)) for s,g in groups.items()},"unseen":dict(Counter(c for _,c in unseen))}
+                  "counts":{s:dict(Counter(g)) for s,g in groups.items()},"unseen":dict(Counter(c for _,c in unseen)),
+                  "unseen_withheld":[c for c in sorted(UNSEEN) if c not in {name for _,name in unseen}],
+                  "proxy_scope":"healthy potato only"}
         (out/"coverage.json").write_text(json.dumps(coverage,indent=2))
         print("RELIABILITY COVERAGE:",json.dumps(coverage),flush=True)
         model=fit_model("mobilenet_v2",LABELS,splits,SimpleNamespace(weights="imagenet",epochs=10,fine_tune=3,batch=16))
@@ -108,7 +133,7 @@ def main():
             "combined_selective":summarize(np.concatenate([tp,up]),ty+[-1]*len(unseen),groups["test"]+[c for _,c in unseen],3,policy),
             "model_sha256":digest(q),"int8_bytes":q.stat().st_size,"host_timing":timing,
             "limitations":["Reused PlantVillage source test; not independent field validation",
-            "Other crop proxy is not a nonplant detector","Known exclusions are not additional supported diagnoses",
+            "Only healthy potato is used as the other-crop proxy; no maize mismatch or nonplant performance established","Known exclusions are not additional supported diagnoses",
             "Unseen challenge uses same source; not an open-world safety guarantee","No Zimbabwe field or expert approval",
             "No weight redistribution; licence verification pending","Android contract not enabled"]}
         (out/"evaluation.json").write_text(json.dumps(report,indent=2))

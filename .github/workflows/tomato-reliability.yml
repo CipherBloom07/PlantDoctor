@@ -23,12 +23,15 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r ml/requirements.txt
       - run: python -m unittest discover -s tools -p 'test_selective_policy.py'
+      - run: python -m unittest discover -s tools -p 'test_tomato_reliability.py'
       - run: python ml/tomato_reliability.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: tomato-reliability-reports
           path: |
+            ml/runs/tomato-reliability/preflight.json
+            ml/runs/tomato-reliability/postflight.json
             ml/runs/tomato-reliability/coverage.json
             ml/runs/tomato-reliability/frozen_policy.json
             ml/runs/tomato-reliability/evaluation.json
