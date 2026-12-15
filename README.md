@@ -106,3 +106,6 @@ Stage 19C separates known-exclusion training from missing unseen-disease evaluat
 See [Stage 20](docs/stage20-performance.md). Bounded thumbnail decode and sync scans, shared Room instance, APK size report, ADB cold-launch measurement and redacted validation errors. No physical-device performance claims.
 
 Stage 20B adds restricted farm/staff PostgreSQL runtime roles and transaction-scoped farm RLS, with limited-login tests. Enable the restricted DB guard for deployment; see Stage 20 docs.
+
+## Stage 21A: hosted backend preparation
+See [Stage 21](docs/stage21-hosting.md). Vercel FastAPI entry point, dedicated managed PostgreSQL guards, TLS verification, read-only preflight and smoke tests. No live project or public URL provisioned.

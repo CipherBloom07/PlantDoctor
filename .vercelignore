@@ -1,0 +1,15 @@
+app/
+ml/
+tools/
+docs/
+.github/
+.gradle/
+.vscode/
+backend/.venv/
+backend/test_*.py
+*.pem
+*.mwpack.json
+*.apk
+*.tflite
+*.onnx
+.env*

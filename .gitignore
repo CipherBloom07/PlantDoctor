@@ -17,3 +17,7 @@ backend/.env
 
 *.pem
 *.mwpack.json
+
+.vercel/
+.env.local
+.env.production
