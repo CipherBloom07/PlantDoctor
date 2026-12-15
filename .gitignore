@@ -14,3 +14,6 @@ ml/.venv/
 
 backend/.venv/
 backend/.env
+
+*.pem
+*.mwpack.json

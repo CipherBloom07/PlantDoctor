@@ -91,3 +91,6 @@ See [Stage 16B](docs/stage16b-android-sync.md). Explicit consent, HTTPS-only tra
 
 ## Stage 17: Agricultural expert portal
 See [Stage 17](docs/stage17-expert-portal.md). Staff-only browser workspace at /portal, draft submission and independent review decisions, revision checks and audit history. No content publication or treatment approval enabled.
+
+## Stage 18: signed educational development packs
+See [Stage 18](docs/stage18-education-packs.md). Operator-selected exact reviewed revisions, offline signature verification and monotonic version import. Default build has no trusted key, import disabled. No production publication or treatment authorization.

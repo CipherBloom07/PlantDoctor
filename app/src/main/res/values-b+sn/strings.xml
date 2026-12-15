@@ -176,4 +176,13 @@
     <string name="sync_http_error">Seva yadzosa HTTP %1$d. Edzazve neakaundi neseva imwe chete.</string>
     <string name="sync_input_error">Tarisa kero yeHTTPS, kiyi neakaundi yakabatanidzwa.</string>
     <string name="sync_failed">Hazvina kupera. Zvinyorwa zvemudziyo nezvakamirira zvachengetwa.</string>
+    <string name="pack_title">Mapakeji emashoko edzidzo</string>
+    <string name="pack_notice">Mashoko ekuedza chete. Siginicha inoratidza kwaakabva uye kuti haana kuchinjwa; haisimbisi chokwadi chezvekurima. Mashoko eChirungu haatenderi kuziva chirwere kana kurapa. Shandisa mashoko ekufungidzira chete.</string>
+    <string name="pack_no_key">Hapana kiyi yesiginicha yakavimbika muchirongwa ichi. Kupinza mashoko kwakavharwa.</string>
+    <string name="pack_none">Hapana pakeji yakasimbiswa yakaiswa.</string>
+    <string name="pack_import">Pinza pakeji yedzidzo ine siginicha</string>
+    <string name="pack_installed">Vhezheni %1$d yaiswa · zvinyorwa %2$d</string>
+    <string name="pack_refused">Kupinza kwarambwa: siginicha kana mashoko haana kukodzera, vhezheni yekare kana faira risingavhuriki. Pakeji yekare yachengetwa.</string>
+    <string name="pack_note_title">Mashoko edzidzo eChirungu apinzwa (kuedza)</string>
+    <string name="pack_revision">Ongororo yevashandi vhezheni %1$d</string>
 </resources>

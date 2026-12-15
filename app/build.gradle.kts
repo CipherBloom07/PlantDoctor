@@ -3,15 +3,19 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.kapt")
 }
+val educationKey = providers.gradleProperty("mundawiseEducationPublicKey").orElse("").get()
+require(educationKey.length <= 1500 && educationKey.matches(Regex("[A-Za-z0-9+/=]*"))) { "Invalid education public key encoding" }
 android {
+    buildFeatures { buildConfig = true }
     namespace = "zw.farmhandy.plantdoctor"
     compileSdk = 35
     defaultConfig {
         applicationId = "zw.farmhandy.plantdoctor"
         minSdk = 21
         targetSdk = 35
-        versionCode = 12
-        versionName = "0.11.0-dev"
+        versionCode = 13
+        versionName = "0.12.0-dev"
+        buildConfigField("String", "EDUCATION_PUBLIC_KEY", "\""+educationKey+"\"")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

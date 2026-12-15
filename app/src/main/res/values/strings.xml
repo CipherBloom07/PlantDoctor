@@ -176,4 +176,13 @@
     <string name="sync_http_error">Server returned HTTP %1$d. Retry only with the same account and server.</string>
     <string name="sync_input_error">Check HTTPS address, credential and account binding.</string>
     <string name="sync_failed">Sync could not finish. Local records and pending retry retained.</string>
+    <string name="pack_title">Educational content packs</string>
+    <string name="pack_notice">Development test material only. A signature confirms origin and integrity, not agronomic accuracy. Imported English notes do not authorize diagnosis or treatment. Use fictional content only.</string>
+    <string name="pack_no_key">No trusted signing key configured in this build. Import disabled.</string>
+    <string name="pack_none">No valid pack installed.</string>
+    <string name="pack_import">Import signed educational pack</string>
+    <string name="pack_installed">Version %1$d installed · %2$d entries</string>
+    <string name="pack_refused">Import refused: invalid signature, incompatible content, older version or unreadable file. Existing pack retained.</string>
+    <string name="pack_note_title">Imported English educational note (development)</string>
+    <string name="pack_revision">Staff review revision %1$d</string>
 </resources>

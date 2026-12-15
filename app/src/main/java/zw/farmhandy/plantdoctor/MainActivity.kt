@@ -30,6 +30,20 @@ import java.util.Date
 
 class MainActivity : ComponentActivity() {
     private lateinit var speech: OfflineSpeech
+    private var packGeneration=-1
+    private val packPicker=registerForActivityResult(ActivityResultContracts.OpenDocument()){uri->
+        if(uri!=null && currentScreen=="educationPacks" && generation==packGeneration){
+            val request=generation
+            lifecycleScope.launch {
+                val result=try{
+                    val p=withContext(Dispatchers.IO){EducationPacks.install(this@MainActivity,uri)}
+                    getString(R.string.pack_installed,p.version,p.entries.size)
+                }catch(e:kotlinx.coroutines.CancellationException){throw e}
+                catch(_:Exception){getString(R.string.pack_refused)}
+                if(generation==request){Toast.makeText(this@MainActivity,result,Toast.LENGTH_LONG).show();educationPacks()}
+            }
+        }
+    }
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(AppLanguage.localized(newBase))
     }
@@ -426,10 +440,23 @@ class MainActivity : ComponentActivity() {
     private fun chooseCrop(doctor: Boolean) {
         screen("crops", R.string.crop)
         text(getString(if (doctor) R.string.select_doctor_crop else R.string.select_handbook_crop), 16)
+        if(!doctor)button(R.string.pack_title){educationPacks()}
         crops.forEach { crop ->
             card(cropName(crop), getString(R.string.crop_entries, crop.problems.size), R.drawable.ic_leaf) {
                 if (doctor) observe(crop) else handbook(crop)
             }
+        }
+    }
+    private fun educationPacks() {
+        screen("educationPacks",R.string.pack_title){chooseCrop(false)}
+        text(getString(R.string.pack_notice))
+        if(!EducationPacks.configured()){text(getString(R.string.pack_no_key),16,true);return}
+        val request=generation
+        lifecycleScope.launch{
+            val p=withContext(Dispatchers.IO){EducationPacks.current(this@MainActivity)}
+            if(generation!=request)return@launch
+            text(if(p==null)getString(R.string.pack_none)else getString(R.string.pack_installed,p.version,p.entries.size),16,true)
+            button(R.string.pack_import){packGeneration=generation;packPicker.launch(arrayOf("application/json","application/octet-stream","text/plain"))}
         }
     }
     private fun handbook(crop: Crop) {
@@ -499,6 +526,14 @@ class MainActivity : ComponentActivity() {
             text(getString(R.string.education_source),18,true);text(entry.sourceTitle,14)
             add(label(entry.sourceUrl,13,false,muted).apply { setTextIsSelectable(true) })
             text(getString(R.string.education_local_limit),14)
+        }
+        val extra=EducationPacks.problem(this,crop.id,problem)
+        if(extra!=null){
+            text(getString(R.string.pack_note_title),18,true)
+            text(getString(R.string.pack_notice),14)
+            text(extra.title,17,true);text(extra.body,16)
+            text(getString(R.string.pack_revision,extra.revision),13)
+            add(label(extra.source,13,false,muted).apply{setTextIsSelectable(true)})
         }
         text(getString(R.string.no_treatments), 15); text(getString(R.string.referral), 15)
         button(R.string.doctor) { observe(crop) }
