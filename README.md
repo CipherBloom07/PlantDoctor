@@ -94,3 +94,6 @@ See [Stage 17](docs/stage17-expert-portal.md). Staff-only browser workspace at /
 
 ## Stage 18: signed educational development packs
 See [Stage 18](docs/stage18-education-packs.md). Operator-selected exact reviewed revisions, offline signature verification and monotonic version import. Default build has no trusted key, import disabled. No production publication or treatment authorization.
+
+## Stage 19A: expanded tomato reliability experiment
+See [Stage 19](docs/stage19-reliability.md). Seven-output source benchmark, known exclusions, unseen challenge and strict validation-frozen abstention. No field approval or Android activation.
