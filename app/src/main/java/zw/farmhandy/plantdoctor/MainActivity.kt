@@ -105,8 +105,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         speech = OfflineSpeech(this)
-        db = Room.databaseBuilder(applicationContext, FarmDatabase::class.java, "farmhandy.db")
-            .addMigrations(FarmMigrations.FROM_1_TO_2,SyncMigration.FROM_2_TO_3).build()
+        db = DatabaseProvider.get(applicationContext)
         crops = Catalogue.read(this)
         window.statusBarColor = Color.rgb(23, 66, 45)
         window.navigationBarColor = Color.rgb(23, 66, 45)
@@ -687,11 +686,17 @@ class MainActivity : ComponentActivity() {
     private fun decodeThumbnail(uri: Uri): Bitmap? = try {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) null else {
-            var sample = 1
-            while (maxOf(bounds.outWidth, bounds.outHeight) / sample > 640) sample *= 2
+        val sample=ThumbnailBudget.sample(bounds.outWidth,bounds.outHeight)
+        if(sample==null)null else {
             contentResolver.openInputStream(uri)?.use {
-                BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
+                BitmapFactory.decodeStream(it,null,BitmapFactory.Options().apply {
+                    inSampleSize=sample
+                    inPreferredConfig=Bitmap.Config.ARGB_8888
+                })
+            }?.let { bitmap ->
+                if(bitmap.width>640 || bitmap.height>640){
+                    bitmap.recycle();null
+                }else bitmap
             }
         }
     } catch (_: Exception) { null }

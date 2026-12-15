@@ -101,3 +101,6 @@ See [Stage 19](docs/stage19-reliability.md). Seven-output source benchmark, know
 Stage 19B repairs insufficient maize leaf-group coverage in the tomato benchmark. The other-crop exclusion proxy is healthy potato only; no change to production diagnosis authorization.
 
 Stage 19C separates known-exclusion training from missing unseen-disease evaluation and adds a local-only independent Zimbabwe field audit for maize, beans and tomato. See Stage 19 documentation. No real field dataset or diagnostic approval is implied.
+
+## Stage 20A: performance and privacy hardening
+See [Stage 20](docs/stage20-performance.md). Bounded thumbnail decode and sync scans, shared Room instance, APK size report, ADB cold-launch measurement and redacted validation errors. No physical-device performance claims.

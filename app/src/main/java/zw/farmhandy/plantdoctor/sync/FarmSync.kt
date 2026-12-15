@@ -45,10 +45,29 @@ internal class FarmSync(private val db:FarmDatabase) {
     private suspend fun prepare():SyncOutbox?=db.withTransaction {
         val dao=db.sync()
         dao.pending()?.let{return@withTransaction it}
-        val shadows=dao.shadows().associateBy{it.kind to it.recordId}
-        val records=db.farms().farms().map{farm(it)}+db.farms().allFields().map{field(it)}+db.farms().allActivities().map{activity(it)}
-        val r=records.firstOrNull{shadows[it.kind to it.id]?.payload!=it.payload} ?: return@withTransaction null
-        val old=shadows[r.kind to r.id]
+        // Keyset pages bound memory use; parents remain ahead of children.
+        var dirty:Record?=null
+        var previous:SyncShadow?=null
+        for(kind in listOf("farm","field","activity")){
+            var after=""
+            while(true){
+                val page=when(kind){
+                    "farm"->db.farms().farmPage(after).map{farm(it)}
+                    "field"->db.farms().fieldPage(after).map{field(it)}
+                    else->db.farms().activityPage(after).map{activity(it)}
+                }
+                if(page.isEmpty())break
+                for(record in page){
+                    val shadow=dao.shadow(record.kind,record.id)
+                    if(shadow?.payload!=record.payload){dirty=record;previous=shadow;break}
+                }
+                if(dirty!=null)break
+                after=page.last().id
+            }
+            if(dirty!=null)break
+        }
+        val r=dirty ?: return@withTransaction null
+        val old=previous
         if(r.kind=="activity" && old!=null)throw SyncConflict()
         val pending=SyncOutbox(mutationId=UUID.randomUUID().toString(),kind=r.kind,recordId=r.id,baseRevision=old?.revision?:0,payload=r.payload)
         dao.enqueue(pending);pending

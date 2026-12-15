@@ -70,3 +70,6 @@ CREATE TABLE IF NOT EXISTS mw_review_audit (
     occurred_at timestamptz NOT NULL DEFAULT now()
 );
 REVOKE ALL ON mw_staff,mw_content_reviews,mw_review_audit FROM PUBLIC;
+
+CREATE INDEX IF NOT EXISTS mw_review_queue_idx ON mw_content_reviews(status,updated_at DESC,id);
+CREATE INDEX IF NOT EXISTS mw_review_audit_lookup_idx ON mw_review_audit(review_id,id);

@@ -41,8 +41,9 @@ interface FarmDao {
     @Insert suspend fun insertField(value:FarmField)
     @Update suspend fun updateField(value:FarmField):Int
     @Insert suspend fun insertActivity(value:FarmActivity)
-    @Query("SELECT * FROM farm_fields ORDER BY id") suspend fun allFields():List<FarmField>
-    @Query("SELECT * FROM farm_activities ORDER BY id") suspend fun allActivities():List<FarmActivity>
+    @Query("SELECT * FROM farms WHERE id>:after ORDER BY id LIMIT 64") suspend fun farmPage(after:String):List<FarmProfile>
+    @Query("SELECT * FROM farm_fields WHERE id>:after ORDER BY id LIMIT 64") suspend fun fieldPage(after:String):List<FarmField>
+    @Query("SELECT * FROM farm_activities WHERE id>:after ORDER BY id LIMIT 64") suspend fun activityPage(after:String):List<FarmActivity>
     @Query("SELECT * FROM farm_activities WHERE id=:id") suspend fun activity(id:String):FarmActivity?
     @Query("SELECT * FROM farms ORDER BY name COLLATE NOCASE,id") suspend fun farms():List<FarmProfile>
     @Query("SELECT * FROM farms WHERE id=:id") suspend fun farm(id:String):FarmProfile?

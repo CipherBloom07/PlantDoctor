@@ -5,6 +5,7 @@ import re
 from typing import Annotated
 from fastapi import FastAPI, HTTPException, Depends, Query, Request
 from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
 from fastapi.security import HTTPBearer,HTTPAuthorizationCredentials
 from psycopg.types.json import Jsonb
 import psycopg
@@ -41,7 +42,14 @@ app.add_middleware(BodyLimit)
 async def no_cache(request:Request,call_next):
     response=await call_next(request)
     response.headers["Cache-Control"]="no-store"
+    response.headers["X-Content-Type-Options"]="nosniff"
+    response.headers["Referrer-Policy"]="no-referrer"
+    response.headers["X-Frame-Options"]="DENY"
     return response
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request:Request,exc:RequestValidationError):
+    # Default validation responses may echo user-provided notes, tokens or invalid fields.
+    return JSONResponse({"detail":"Request validation failed"},status_code=422)
 @app.exception_handler(psycopg.Error)
 async def db_failure(request:Request,exc:psycopg.Error):
     return JSONResponse({"detail":"Database operation unavailable; retry later"},status_code=503)
