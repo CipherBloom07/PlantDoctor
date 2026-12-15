@@ -79,3 +79,6 @@ See [Stage 13 handbook](docs/stage13-handbook.md). Twenty source-linked educatio
 
 ## Stage 14: language and speech preview
 See [Stage 14](docs/stage14-language.md). Persistent English/Shona draft interface selection, translated observation prompts and optional installed offline voice playback. Some handbook fields and disease names remain English. No reviewed translation or recorded audio shipped.
+
+## Stage 15: local farm records
+See [Stage 15](docs/stage15-farm-records.md). Offline farms, fields, activity logs and optional field-linked observations. Non-destructive Room migration v1 to v2. No cloud synchronization or account system enabled.

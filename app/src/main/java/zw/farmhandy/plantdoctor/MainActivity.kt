@@ -91,7 +91,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         speech = OfflineSpeech(this)
-        db = Room.databaseBuilder(applicationContext, FarmDatabase::class.java, "farmhandy.db").build()
+        db = Room.databaseBuilder(applicationContext, FarmDatabase::class.java, "farmhandy.db")
+            .addMigrations(FarmMigrations.FROM_1_TO_2).build()
         crops = Catalogue.read(this)
         window.statusBarColor = Color.rgb(23, 66, 45)
         window.navigationBarColor = Color.rgb(23, 66, 45)
@@ -194,9 +195,179 @@ class MainActivity : ComponentActivity() {
         text(getString(R.string.subtitle), 26, true)
         card(getString(R.string.doctor), getString(R.string.doctor_description), R.drawable.ic_scan, true) { chooseCrop(true) }
         card(getString(R.string.handbook), getString(R.string.handbook_description), R.drawable.ic_book) { chooseCrop(false) }
+        card(getString(R.string.farm_records), getString(R.string.farm_records_desc), R.drawable.ic_leaf) { farmRecords() }
         card(getString(R.string.history), getString(R.string.history_description), R.drawable.ic_history) { history() }
         card(getString(R.string.language), getString(R.string.language_description), R.drawable.ic_language) { language() }
         text(getString(R.string.data_local), 13)
+    }
+    private fun formInput(title:Int,value:String="",limit:Int=80,multiline:Boolean=false,decimal:Boolean=false):EditText {
+        text(getString(title),15,true)
+        return EditText(this).apply {
+            setText(value);hint=getString(title);setSingleLine(!multiline)
+            inputType=when {
+                decimal -> android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
+                multiline -> android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                else -> android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+            }
+            filters=arrayOf(android.text.InputFilter.LengthFilter(limit))
+            setPadding(dp(12),dp(10),dp(12),dp(10))
+            minHeight=dp(if(multiline) 100 else 52)
+            background=shape(white,12,Color.rgb(218,228,218))
+            add(this)
+        }
+    }
+    private fun formChoice(title:Int,values:List<String>):Spinner {
+        text(getString(title),15,true)
+        return Spinner(this).apply {
+            adapter=ArrayAdapter(this@MainActivity,android.R.layout.simple_spinner_dropdown_item,values)
+            minimumHeight=dp(52);add(this)
+        }
+    }
+    private fun farmReadError(request:Int) {
+        if(generation==request) text(getString(R.string.history_error))
+    }
+    private fun farmRecords() {
+        screen("farms",R.string.farm_records)
+        text(getString(R.string.farm_local_notice),14)
+        button(R.string.farm_add){farmForm(null)}
+        val request=generation
+        lifecycleScope.launch {
+            val list=try { db.farms().farms() } catch(e:kotlinx.coroutines.CancellationException){throw e} catch(_:Exception){farmReadError(request);return@launch}
+            if(generation!=request)return@launch
+            if(list.isEmpty())text(getString(R.string.farm_none))
+            list.forEach { farm ->
+                card(farm.name,farm.location.ifBlank{getString(R.string.farm_no_location)},R.drawable.ic_leaf){farmDetails(farm.id)}
+            }
+        }
+    }
+    private fun farmForm(existing:FarmProfile?) {
+        screen("farmForm",if(existing==null)R.string.farm_add else R.string.farm_edit) { if(existing==null) farmRecords() else farmDetails(existing.id) }
+        val name=formInput(R.string.farm_name,existing?.name.orEmpty())
+        val loc=formInput(R.string.farm_location,existing?.location.orEmpty(),160)
+        var saving=false
+        button(R.string.farm_save) {
+            if(saving)return@button
+            val n:String;val l:String
+            try { n=FarmRecordRules.name(name.text.toString());l=FarmRecordRules.location(loc.text.toString()) }
+            catch(_:IllegalArgumentException){toast(R.string.farm_invalid);return@button}
+            saving=true;val request=generation
+            lifecycleScope.launch {
+                try {
+                    val value=existing?.copy(name=n,location=l,updatedAt=System.currentTimeMillis()) ?: FarmProfile(name=n,location=l)
+                    if(existing==null)db.farms().insertFarm(value) else check(db.farms().updateFarm(value)==1)
+                    if(generation==request){toast(R.string.saved);farmDetails(value.id)}
+                }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){saving=false;if(generation==request)toast(R.string.save_error)}
+            }
+        }
+    }
+    private fun farmDetails(id:String) {
+        screen("farmDetails",R.string.farm_records){farmRecords()}
+        val request=generation
+        lifecycleScope.launch {
+            val data=try{val farm=db.farms().farm(id) ?: error("Farm missing");farm to db.farms().fields(id)}
+                catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){farmReadError(request);return@launch}
+            if(generation!=request)return@launch
+            val (farm,fields)=data
+            text(farm.name,26,true);text(farm.location.ifBlank{getString(R.string.farm_no_location)})
+            button(R.string.farm_edit){farmForm(farm)}
+            text(getString(R.string.farm_fields),20,true)
+            button(R.string.field_add){fieldForm(id,null)}
+            if(fields.isEmpty())text(getString(R.string.field_none))
+            fields.forEach { field ->
+                card(field.name,field.areaHa?.let{getString(R.string.field_area_value,it)} ?: getString(R.string.field_no_area),R.drawable.ic_leaf){fieldDetails(field.id)}
+            }
+        }
+    }
+    private fun fieldForm(farmId:String,existing:FarmField?) {
+        screen("fieldForm",if(existing==null)R.string.field_add else R.string.field_edit){if(existing==null)farmDetails(farmId) else fieldDetails(existing.id)}
+        val name=formInput(R.string.field_name,existing?.name.orEmpty())
+        val area=formInput(R.string.field_area,existing?.areaHa?.let{java.math.BigDecimal.valueOf(it).stripTrailingZeros().toPlainString()}.orEmpty(),20,decimal=true)
+        var saving=false
+        button(R.string.farm_save){
+            if(saving)return@button
+            val n:String;val ha:Double?
+            try{n=FarmRecordRules.name(name.text.toString());ha=FarmRecordRules.area(area.text.toString().replace(',','.'))}
+            catch(_:IllegalArgumentException){toast(R.string.farm_invalid);return@button}
+            saving=true;val request=generation
+            lifecycleScope.launch {
+                try{
+                    val value=existing?.copy(name=n,areaHa=ha,updatedAt=System.currentTimeMillis()) ?: FarmField(farmId=farmId,name=n,areaHa=ha)
+                    if(existing==null)db.farms().insertField(value) else check(db.farms().updateField(value)==1)
+                    if(generation==request){toast(R.string.saved);fieldDetails(value.id)}
+                }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){saving=false;if(generation==request)toast(R.string.save_error)}
+            }
+        }
+    }
+    private fun activityName(kind:String)=getString(when(kind){
+        "planting"->R.string.activity_planting;"irrigation"->R.string.activity_irrigation
+        "fertiliser"->R.string.activity_fertiliser;"pest_observation"->R.string.activity_pest
+        "disease_observation"->R.string.activity_disease;"weeding"->R.string.activity_weeding
+        "harvest"->R.string.activity_harvest;else->R.string.activity_other
+    })
+    private fun recordCropName(id:String):String = crops.find{it.id==id}?.let{cropName(it)}
+        ?: getString(if(id=="other")R.string.activity_other else R.string.activity_unspecified)
+    private fun fieldDetails(id:String) {
+        screen("fieldDetails",R.string.farm_fields){farmRecords()}
+        val request=generation
+        lifecycleScope.launch {
+            val field:FarmField;val activities:List<FarmActivity>;val observations:List<Observation>
+            try{
+                field=db.farms().field(id) ?: error("Field missing")
+                activities=db.farms().activities(id);observations=db.observations().forField(id)
+            }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){farmReadError(request);return@launch}
+            if(generation!=request)return@launch
+            backAction={farmDetails(field.farmId)}
+            text(field.name,26,true)
+            text(field.areaHa?.let{getString(R.string.field_area_value,it)} ?: getString(R.string.field_no_area))
+            button(R.string.field_edit){fieldForm(field.farmId,field)}
+            text(getString(R.string.field_activities),20,true)
+            button(R.string.activity_add){activityForm(field)}
+            text(getString(R.string.farm_recent_limit),13)
+            if(activities.isEmpty())text(getString(R.string.activity_none))
+            activities.forEach{ a ->
+                text(getString(R.string.activity_row,a.eventDate,activityName(a.kind),recordCropName(a.cropId)),16,true)
+                if(a.notes.isNotBlank())text(a.notes,15)
+            }
+            text(getString(R.string.field_observations),20,true)
+            if(observations.isEmpty())text(getString(R.string.no_history))
+            observations.forEach{ o ->
+                text(getString(R.string.history_entry,o.crop,DateFormat.getDateTimeInstance().format(Date(o.createdAt)),
+                    o.signs.ifBlank{getString(R.string.no_signs)},getString(R.string.unconfirmed)),15)
+            }
+        }
+    }
+    private fun activityForm(field:FarmField) {
+        screen("activityForm",R.string.activity_add){fieldDetails(field.id)}
+        text(field.name,22,true)
+        text(getString(R.string.activity_record_only),14)
+        val kind=formChoice(R.string.activity_kind,FarmRecordRules.kinds.map{activityName(it)})
+        val crop=formChoice(R.string.crop,FarmRecordRules.crops.map{recordCropName(it)})
+        crop.setSelection(FarmRecordRules.crops.indexOf("unspecified"))
+        text(getString(R.string.activity_date),15,true)
+        var eventDate=FarmRecordRules.today()
+        val dateLabel=label(eventDate,17,true);add(dateLabel)
+        button(R.string.activity_choose_date){
+            val parts=eventDate.split("-").map{it.toInt()}
+            android.app.DatePickerDialog(this,{_,y,m,d->
+                eventDate=String.format(java.util.Locale.US,"%04d-%02d-%02d",y,m+1,d)
+                dateLabel.text=eventDate
+            },parts[0],parts[1]-1,parts[2]).apply{datePicker.maxDate=System.currentTimeMillis()}.show()
+        }
+        val notes=formInput(R.string.activity_notes,limit=1000,multiline=true)
+        var saving=false
+        button(R.string.farm_save){
+            if(saving)return@button
+            val value=try {
+                FarmActivity(fieldId=field.id,kind=FarmRecordRules.kinds[kind.selectedItemPosition],
+                    cropId=FarmRecordRules.crops[crop.selectedItemPosition],eventDate=FarmRecordRules.date(eventDate),
+                    notes=FarmRecordRules.notes(notes.text.toString()))
+            }catch(_:Exception){toast(R.string.farm_invalid);return@button}
+            saving=true;val request=generation
+            lifecycleScope.launch {
+                try{db.farms().insertActivity(value);if(generation==request){toast(R.string.saved);fieldDetails(field.id)}}
+                catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){saving=false;if(generation==request)toast(R.string.save_error)}
+            }
+        }
     }
     private fun language() {
         screen("language", R.string.language)
@@ -374,6 +545,22 @@ class MainActivity : ComponentActivity() {
             getString(R.string.question_answer, questionText(id), answerText(answer))
         }
         entries.forEach { text(it, 15) }
+        text(getString(R.string.link_field_optional),15,true)
+        var linkedFieldId:String?=null
+        val fieldLabel=label(getString(R.string.field_unlinked),14);add(fieldLabel)
+        button(R.string.link_field_choose){
+            val request=generation
+            lifecycleScope.launch {
+                val choices=try{db.farms().choices()}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){if(generation==request)toast(R.string.history_error);return@launch}
+                if(generation!=request)return@launch
+                val names=listOf(getString(R.string.field_unlinked))+choices.map{"${it.farmName} / ${it.fieldName}"}
+                AlertDialog.Builder(this@MainActivity).setTitle(R.string.link_field_choose)
+                    .setItems(names.toTypedArray()){_,position->
+                        linkedFieldId=choices.getOrNull(position-1)?.fieldId
+                        fieldLabel.text=names[position]
+                    }.setNegativeButton(R.string.cancel,null).show()
+            }
+        }
         var saving = false
         button(R.string.save) {
             if (!saving) {
@@ -381,7 +568,7 @@ class MainActivity : ComponentActivity() {
                 val request = generation
                 lifecycleScope.launch {
                     try {
-                        db.observations().insert(Observation(crop = crop.name, signs = entries.joinToString("\n")))
+                        db.observations().insert(Observation(crop = crop.name, signs = entries.joinToString("\n"), fieldId=linkedFieldId))
                         if (generation == request) { toast(R.string.saved); history() }
                     } catch (_: Exception) { saving = false; toast(R.string.save_error) }
                 }
@@ -395,14 +582,17 @@ class MainActivity : ComponentActivity() {
         text(getString(R.string.history_language_note),14)
         val request = generation
         lifecycleScope.launch {
-            val entries = try { db.observations().recent() } catch (_: Exception) {
+            val entries = try { db.observations().recent() } catch (e:kotlinx.coroutines.CancellationException){throw e} catch (_: Exception) {
                 if (generation == request) text(getString(R.string.history_error)); return@launch
             }
             if (generation != request) return@launch
             if (entries.isEmpty()) text(getString(R.string.no_history))
+            val fieldNames=try{db.farms().choices().associateBy{it.fieldId}}catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){emptyMap()}
+            if(generation!=request)return@launch
             entries.forEach {
                 text(getString(R.string.history_entry, it.crop, DateFormat.getDateTimeInstance().format(Date(it.createdAt)),
                     it.signs.ifBlank { getString(R.string.no_signs) }, getString(R.string.unconfirmed)))
+                it.fieldId?.let { id->fieldNames[id]?.let { f->text("${f.farmName} / ${f.fieldName}",13) } }
             }
             if (entries.isNotEmpty()) button(R.string.delete_history) {
                 AlertDialog.Builder(this@MainActivity).setMessage(R.string.confirm_delete)
