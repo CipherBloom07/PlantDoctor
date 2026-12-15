@@ -19,7 +19,7 @@ class BodyLimit:
     """Bound request bytes even for chunked bodies, before JSON parsing."""
     def __init__(self,app):self.app=app
     async def __call__(self,scope,receive,send):
-        if scope["type"]!="http" or scope["method"]!="POST":
+        if scope["type"]!="http" or scope["method"] not in {"POST","PUT"}:
             return await self.app(scope,receive,send)
         body=bytearray()
         while True:
@@ -123,3 +123,6 @@ def pull(token:Annotated[str,Depends(credential)],after:Annotated[int,Query(ge=0
             WHERE owner_id=%s AND cursor>%s ORDER BY cursor LIMIT %s""",(owner["id"],after,limit)).fetchall()
         next_cursor=rows[-1]["cursor"] if rows else after
         return {"changes":rows,"next_cursor":next_cursor,"has_more":next_cursor<owner["last_cursor"],"server_cursor":owner["last_cursor"]}
+
+from .review import router as review_router
+app.include_router(review_router)

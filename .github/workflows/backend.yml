@@ -38,4 +38,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r backend/requirements.txt
-      - run: python -m unittest backend.test_sync -v
+      - run: python -m unittest backend.test_sync backend.test_review -v
+      - run: node --check backend/portal/app.js

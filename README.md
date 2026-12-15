@@ -88,3 +88,6 @@ See [development backend and sync protocol](docs/stage16-backend.md). Account-sc
 
 ## Stage 16B: manual Android development sync
 See [Stage 16B](docs/stage16b-android-sync.md). Explicit consent, HTTPS-only transport, persistent mutation retry and account/server binding. Conflict stops without overwriting local data. No live server configured; fictional data only.
+
+## Stage 17: Agricultural expert portal
+See [Stage 17](docs/stage17-expert-portal.md). Staff-only browser workspace at /portal, draft submission and independent review decisions, revision checks and audit history. No content publication or treatment approval enabled.

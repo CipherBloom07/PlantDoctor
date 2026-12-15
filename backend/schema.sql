@@ -36,3 +36,37 @@ CREATE TABLE IF NOT EXISTS mw_receipts (
     PRIMARY KEY(owner_id,mutation_id)
 );
 REVOKE ALL ON mw_accounts,mw_records,mw_changes,mw_receipts FROM PUBLIC;
+
+-- Staff identities are intentionally separate from farmer credentials.
+CREATE TABLE IF NOT EXISTS mw_staff (
+    id uuid PRIMARY KEY,
+    label text NOT NULL CHECK (length(label) BETWEEN 1 AND 80),
+    role text NOT NULL CHECK (role IN ('admin','expert')),
+    token_hash char(64) NOT NULL UNIQUE,
+    active boolean NOT NULL DEFAULT true,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS mw_content_reviews (
+    id uuid PRIMARY KEY,
+    problem_id text NOT NULL,
+    title text NOT NULL,
+    body text NOT NULL,
+    source_url text NOT NULL,
+    status text NOT NULL CHECK (status IN ('draft','submitted','reviewed','returned')),
+    revision integer NOT NULL CHECK (revision>0),
+    author_id uuid NOT NULL REFERENCES mw_staff(id),
+    reviewer_id uuid REFERENCES mw_staff(id),
+    review_note text,
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (reviewer_id IS NULL OR reviewer_id<>author_id)
+);
+CREATE TABLE IF NOT EXISTS mw_review_audit (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    review_id uuid NOT NULL REFERENCES mw_content_reviews(id),
+    actor_id uuid NOT NULL REFERENCES mw_staff(id),
+    action text NOT NULL,
+    revision integer NOT NULL,
+    detail jsonb NOT NULL,
+    occurred_at timestamptz NOT NULL DEFAULT now()
+);
+REVOKE ALL ON mw_staff,mw_content_reviews,mw_review_audit FROM PUBLIC;
