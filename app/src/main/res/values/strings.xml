@@ -101,4 +101,21 @@
     <string name="education_prevention">Prevention topics to discuss with extension staff</string>
     <string name="education_source">Reference source (available to copy)</string>
     <string name="education_local_limit">References may describe conditions outside Zimbabwe. Confirm the problem and locally suitable management before acting. No treatment rates or prescriptions are authorized.</string>
+    <string name="language_shona">ChiShona (draft preview)</string>
+    <string name="language_selected">Currently selected</string>
+    <string name="language_choose">Choose language</string>
+    <string name="translation_warning">Shona translations are draft and have not been independently language-reviewed. Some handbook content remains in English.</string>
+    <string name="education_english">Explanation and prevention notes are in English; translation pending.</string>
+    <string name="speech_listen">Listen to question</string>
+    <string name="speech_guide">Listen to guide</string>
+    <string name="speech_stop">Stop reading</string>
+    <string name="speech_unavailable">No installed offline voice for this language is available. Use the written text instead.</string>
+    <string name="speech_preparing">Speech is initializing. Try again.</string>
+    <string name="speech_notice">Speech uses an installed device voice. Shona is spoken only if an offline Shona voice is available.</string>
+    <string name="crop_maize">Maize</string>
+    <string name="crop_tomato">Tomato</string>
+    <string name="crop_beans">Beans</string>
+    <string name="crop_potato">Potato</string>
+    <string name="crop_cabbage">Cabbage</string>
+    <string name="history_language_note">Saved observations remain in the language in which they were recorded.</string>
 </resources>

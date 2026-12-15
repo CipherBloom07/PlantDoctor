@@ -76,3 +76,6 @@ See [tomato evaluation](docs/stage12b-tomato-evaluation.md). The source benchmar
 
 ## Stage 13: offline Farmer's Handbook education
 See [Stage 13 handbook](docs/stage13-handbook.md). Twenty source-linked educational drafts for five crops, observation prompts, prevention discussion topics and offline references. Separate from unverified treatment records; no agronomist approval or chemical prescription.
+
+## Stage 14: language and speech preview
+See [Stage 14](docs/stage14-language.md). Persistent English/Shona draft interface selection, translated observation prompts and optional installed offline voice playback. Some handbook fields and disease names remain English. No reviewed translation or recorded audio shipped.

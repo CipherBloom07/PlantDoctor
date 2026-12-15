@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "language": "sn",
+  "status": "DRAFT_TRANSLATION",
+  "reviewer": null,
+  "reviewed_at": null,
+  "entries": [
+    {
+      "problem_id": "maize_1",
+      "crop_id": "maize",
+      "signs": "Tarisa mavara akacheneruka pamashizha matsva anoita mitsetse mitete ichitevedza tsinga dzemashizha. Zvirimwa zvidiki zvingaramba zviri zvipfupi.",
+      "observation": "Enzanisa mashizha matsva neakare; nyora kusakura zvakanaka uye huwandu hwezvirimwa zvakanganiswa."
+    },
+    {
+      "problem_id": "maize_2",
+      "crop_id": "maize",
+      "signs": "Ongorora mashizha matsva akapetana uone maburi ekudyiwa, tsvina nemakonye.",
+      "observation": "Ongorora nzvimbo dzakasiyana dzemunda; nyora zvirimwa zvakanganiswa nemakonye mapenyu."
+    },
+    {
+      "problem_id": "maize_3",
+      "crop_id": "maize",
+      "signs": "Tarisa mavanga marefu, matete, ane ruvara rwebhurawuni rakajeka kana pfumbu pamashizha.",
+      "observation": "Nyora chimiro chemavanga uye kana ari pamashizha epasi kana epamusoro."
+    },
+    {
+      "problem_id": "maize_4",
+      "crop_id": "maize",
+      "signs": "Mashizha akare anogona kuita yero kubva kumucheto achienda kuzasi achitevedza tsinga yepakati, achiita chimiro cheV.",
+      "observation": "Enzanisa mashizha akare nematsva; nyora mvura yakanaya, mafambiro emvura muvhu uye fetereza yakashandiswa."
+    },
+    {
+      "problem_id": "tomato_1",
+      "crop_id": "tomato",
+      "signs": "Tarisa mavara ebhurawuni ane madenderedzwa uye yero yakapoteredza, kunyanya pamashizha akare.",
+      "observation": "Nyora pakatanga mavara uye kana madzinde kana michero iine mavanga."
+    },
+    {
+      "problem_id": "tomato_2",
+      "crop_id": "tomato",
+      "signs": "Tarisa mavara akasviba ari kukura kana anoita seakanyorova nemvura. Kukura kwakacheneruka kwakaita sefungus kungavaonekwa pakanyorova.",
+      "observation": "Tora mifananidzo yemashizha nemadzinde; nyora kukurumidza kuri kuita kupararira kwekukuvara."
+    },
+    {
+      "problem_id": "tomato_3",
+      "crop_id": "tomato",
+      "signs": "Chirimwa chinogona kusvava nokukurumidza kunyange mvura ichiratidzika kuva iripo.",
+      "observation": "Nyora kana kusvava kuri pazvirimwa zvimwe chete kana munzvimbo dzemunda; tarisa hunyoro hwevhu."
+    },
+    {
+      "problem_id": "tomato_4",
+      "crop_id": "tomato",
+      "signs": "Tarisa zvipembenene zvidiki zvakacheneruka, kunyanya pasi pemashizha.",
+      "observation": "Ongorora pasi pemashizha; nyora zvipembenene zvikuru nezvisati zvakura kana zvichioneka."
+    },
+    {
+      "problem_id": "beans_1",
+      "crop_id": "beans",
+      "signs": "Tarisa tumavara twakasimuka tune ruvara rwengura pamashizha ebhinzi.",
+      "observation": "Tarisa mativi ose eshizha; nyora zvirimwa zvakanganiswa."
+    },
+    {
+      "problem_id": "beans_2",
+      "crop_id": "beans",
+      "signs": "Tarisa mateko ebhinzi uone mavara akasviba akadzikira mukati; tarisawo mavanga pamashizha nemadzinde.",
+      "observation": "Tora mifananidzo yemavanga pamateko netsinga dzemashizha; nyora kwakabva mbeu."
+    },
+    {
+      "problem_id": "beans_3",
+      "crop_id": "beans",
+      "signs": "Tarisa mavara egirini yakajeka neakasviba asina kuenzana, mashizha akaunyana kana akachinja chimiro.",
+      "observation": "Nyora maumbirwo emavara pamashizha matsva uye kana zvirimwa zvisiri kukura zvakanaka."
+    },
+    {
+      "problem_id": "beans_4",
+      "crop_id": "beans",
+      "signs": "Tarisa mapoka ezvipembenene zvidiki zvinonwa muto wechirimwa nemashizha akamonana kana anonamira.",
+      "observation": "Tarisa nhungirwa nepasi pemashizha; nyora maaphid nezvipembenene zvinobatsira zvakasiyana."
+    },
+    {
+      "problem_id": "potato_1",
+      "crop_id": "potato",
+      "signs": "Tarisa mavanga akasviba ari kukura uye mashizha ari kukurumidza kukuvara; mbatatisi dzinogona kuchinja ruvara mukati.",
+      "observation": "Nyora kukurumidza kwekupararira uye kumbira nyanzvi iongorore mbatatisi dzakanganiswa."
+    },
+    {
+      "problem_id": "potato_2",
+      "crop_id": "potato",
+      "signs": "Tarisa mavara akasviba ane madenderedzwa uye yero yakapoteredza pamashizha.",
+      "observation": "Tanga nemashizha akare; enzanisa mavanga munzvimbo dzakasiyana dzemunda."
+    },
+    {
+      "problem_id": "potato_3",
+      "crop_id": "potato",
+      "signs": "Kusvava uye ruvara rwebhurawuni mukati membatatisi zvinogona kuonekwa; ongororo yemurabhoritari ingangodiwa.",
+      "observation": "Nyora maitiro ekusvava nekwakabva mbeu yembatatisi; usatakure zvinofungidzirwa kuti zvine chirwere kuti zviongororwe zvisina hurongwa."
+    },
+    {
+      "problem_id": "potato_4",
+      "crop_id": "potato",
+      "signs": "Tarisa migero kana kukuvara kwekudyiwa mumbatatisi nemumashizha.",
+      "observation": "Nyora mbatatisi dzakuvadzwa, nzvimbo dzevhu dzakavhurika uye mamiriro ekuchengetera mbatatisi."
+    },
+    {
+      "problem_id": "cabbage_1",
+      "crop_id": "cabbage",
+      "signs": "Tarisa mavara eyero akaita sechikamu cheV anotangira kumucheto kwemashizha.",
+      "observation": "Ongorora kumucheto netsinga dzemashizha; nyora zvirimwa zvakanganiswa."
+    },
+    {
+      "problem_id": "cabbage_2",
+      "crop_id": "cabbage",
+      "signs": "Tarisa mashizha ekunze uone kukuvara kwekudyiwa nemakonye nemakonye madiki.",
+      "observation": "Ongorora zvirimwa zvakawanda kusanganisira mashizha ekunze; nyora makonye nezvipembenene zvinobatsira."
+    },
+    {
+      "problem_id": "cabbage_3",
+      "crop_id": "cabbage",
+      "signs": "Zvirimwa zvingasakura zvakanaka kana kusvava; midzi yakanganiswa inogona kuzvimba kana kuchinja chimiro.",
+      "observation": "Nyora kusvava nemamiriro evhu; kumbira nyanzvi iongorore midzi."
+    },
+    {
+      "problem_id": "cabbage_4",
+      "crop_id": "cabbage",
+      "signs": "Tarisa mapoka emaaphid pamashizha kana mukati memusoro wekabichi uri kukura.",
+      "observation": "Tarisa mashizha ekunze neemusoro anosvikika; nyora kukura kwedambudziko."
+    }
+  ]
+}

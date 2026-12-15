@@ -29,6 +29,39 @@ import java.text.DateFormat
 import java.util.Date
 
 class MainActivity : ComponentActivity() {
+    private lateinit var speech: OfflineSpeech
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(AppLanguage.localized(newBase))
+    }
+    private fun cropName(crop: Crop): String = getString(when(crop.id) {
+        "maize" -> R.string.crop_maize
+        "tomato" -> R.string.crop_tomato
+        "beans" -> R.string.crop_beans
+        "potato" -> R.string.crop_potato
+        "cabbage" -> R.string.crop_cabbage
+        else -> error("Unknown crop")
+    })
+    private fun chooseLanguage(code: String) {
+        if (AppLanguage.current(this) != code) {
+            if (AppLanguage.save(this,code)) { speech.stop(); recreate() }
+            else toast(R.string.save_error)
+        } else home()
+    }
+    private fun speak(value: String) {
+        when(speech.speak(value,AppLanguage.current(this))) {
+            OfflineSpeech.Result.STARTED -> Unit
+            OfflineSpeech.Result.PREPARING -> toast(R.string.speech_preparing)
+            OfflineSpeech.Result.UNAVAILABLE -> toast(R.string.speech_unavailable)
+        }
+    }
+    override fun onStop() {
+        if (::speech.isInitialized) speech.stop()
+        super.onStop()
+    }
+    override fun onDestroy() {
+        if (::speech.isInitialized) speech.close()
+        super.onDestroy()
+    }
     private lateinit var panel: LinearLayout
     private lateinit var db: FarmDatabase
     private lateinit var crops: List<Crop>
@@ -57,6 +90,7 @@ class MainActivity : ComponentActivity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        speech = OfflineSpeech(this)
         db = Room.databaseBuilder(applicationContext, FarmDatabase::class.java, "farmhandy.db").build()
         crops = Catalogue.read(this)
         window.statusBarColor = Color.rgb(23, 66, 45)
@@ -85,6 +119,7 @@ class MainActivity : ComponentActivity() {
         panel.addView(view, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(margin) })
     }
     private fun screen(key: String, title: Int, back: (() -> Unit)? = { home() }) {
+        speech.stop()
         generation++
         currentScreen = key; backAction = back; preview = null; photoStatus = null
         val frame = LinearLayout(this).apply {
@@ -165,22 +200,25 @@ class MainActivity : ComponentActivity() {
     }
     private fun language() {
         screen("language", R.string.language)
-        card(getString(R.string.english), getString(R.string.current_language), R.drawable.ic_language) { home() }
-        text(getString(R.string.shona_pending))
+        val code=AppLanguage.current(this)
+        card("English",getString(if(code=="en") R.string.language_selected else R.string.language_choose),R.drawable.ic_language) { chooseLanguage("en") }
+        card(getString(R.string.language_shona),getString(if(code=="sn") R.string.language_selected else R.string.language_choose),R.drawable.ic_language) { chooseLanguage("sn") }
+        text(getString(R.string.translation_warning))
         text(getString(R.string.ndebele_pending))
+        text(getString(R.string.speech_notice),14)
     }
     private fun chooseCrop(doctor: Boolean) {
         screen("crops", R.string.crop)
         text(getString(if (doctor) R.string.select_doctor_crop else R.string.select_handbook_crop), 16)
         crops.forEach { crop ->
-            card(crop.name, getString(R.string.crop_entries, crop.problems.size), R.drawable.ic_leaf) {
+            card(cropName(crop), getString(R.string.crop_entries, crop.problems.size), R.drawable.ic_leaf) {
                 if (doctor) observe(crop) else handbook(crop)
             }
         }
     }
     private fun handbook(crop: Crop) {
         screen("handbook", R.string.handbook) { chooseCrop(false) }
-        text(crop.name, 26, true)
+        text(cropName(crop), 26, true)
         text(getString(R.string.draft_catalogue), 14)
         text(getString(R.string.field_notes_title), 19, true)
         card(getString(R.string.field_notes_title), getString(R.string.field_notes_description), R.drawable.ic_book) { lesson(crop) }
@@ -214,26 +252,33 @@ class MainActivity : ComponentActivity() {
     }
     private fun lesson(crop: Crop) {
         screen("lesson", R.string.field_notes_title) { handbook(crop) }
-        text(crop.name, 24, true)
+        text(cropName(crop), 24, true)
         listOf(R.string.note_1, R.string.note_2, R.string.note_3, R.string.note_4).forEachIndexed { i, id ->
             text(getString(R.string.numbered_step, i + 1, getString(id)), 17)
         }
         text(getString(R.string.field_notes_limit), 14)
+        button(R.string.speech_guide) {
+            speak(listOf(R.string.note_1,R.string.note_2,R.string.note_3,R.string.note_4,R.string.field_notes_limit).joinToString(". ") { getString(it) })
+        }
+        button(R.string.speech_stop) { speech.stop() }
         button(R.string.doctor) { observe(crop) }
     }
     private fun problemDetails(crop: Crop, problem: String) {
         screen("problem", R.string.problem_details) { handbook(crop) }
-        text(crop.name, 14, true); text(problem, 25, true)
+        text(cropName(crop), 14, true); text(problem, 25, true)
         text(getString(R.string.education_draft), 15, true)
         val entry=Handbook.find(this,crop.id,problem)
         if(entry==null) {
             text(getString(R.string.problem_pending),16)
             text(getString(R.string.review_pending),14)
         } else {
+            val translated = if(AppLanguage.current(this)=="sn") HandbookShona.find(this,crop.id,problem) else null
             text(entry.kind,16,true)
-            text(getString(R.string.education_signs),18,true);text(entry.signs)
+            if(AppLanguage.current(this)=="sn") text(getString(R.string.translation_warning),14)
+            text(getString(R.string.education_signs),18,true);text(translated?.signs ?: entry.signs)
+            text(getString(R.string.education_observe),18,true);text(translated?.observation ?: entry.observation)
+            if(AppLanguage.current(this)=="sn") text(getString(R.string.education_english),14,true)
             text(getString(R.string.spread_section),18,true);text(entry.explanation)
-            text(getString(R.string.education_observe),18,true);text(entry.observation)
             text(getString(R.string.education_prevention),18,true);text(entry.prevention)
             text(getString(R.string.education_source),18,true);text(entry.sourceTitle,14)
             add(label(entry.sourceUrl,13,false,muted).apply { setTextIsSelectable(true) })
@@ -244,7 +289,7 @@ class MainActivity : ComponentActivity() {
     }
     private fun observe(crop: Crop) {
         screen("doctor", R.string.doctor) { chooseCrop(true) }
-        text(crop.name, 22, true)
+        text(cropName(crop), 22, true)
         text(getString(R.string.photo_step), 19, true)
         text(getString(R.string.tips))
         val image = ImageView(this).apply {
@@ -309,18 +354,20 @@ class MainActivity : ComponentActivity() {
         screen("questionnaire", R.string.guided_questions) {
             if (answers.isEmpty()) observe(crop) else questionnaire(crop, questions, answers.dropLast(1))
         }
-        text(crop.name, 20, true)
+        text(cropName(crop), 20, true)
         text(getString(R.string.question_progress, answers.size + 1, questions.size), 14, true)
         add(ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = questions.size; progress = answers.size; contentDescription = getString(R.string.question_progress, answers.size + 1, questions.size)
         })
         text(questionText(questions[answers.size]), 24, true)
+        button(R.string.speech_listen) { speak(questionText(questions[answers.size])) }
+        button(R.string.speech_stop) { speech.stop() }
         Answer.entries.forEach { answer -> button(answerText(answer)) { questionnaire(crop, questions, answers + answer) } }
         text(getString(R.string.questionnaire_intro), 14)
     }
     private fun reviewObservation(crop: Crop, questions: List<String>, answers: List<Answer>) {
         screen("review", R.string.review_observation) { questionnaire(crop, questions, answers.dropLast(1)) }
-        text(crop.name, 24, true)
+        text(cropName(crop), 24, true)
         text(getString(R.string.unconfirmed), 20, true)
         text(getString(R.string.model_unavailable))
         val entries = Questionnaire.summarize(questions, answers).map { (id, answer) ->
@@ -345,6 +392,7 @@ class MainActivity : ComponentActivity() {
     }
     private fun history() {
         screen("history", R.string.history)
+        text(getString(R.string.history_language_note),14)
         val request = generation
         lifecycleScope.launch {
             val entries = try { db.observations().recent() } catch (_: Exception) {
