@@ -53,7 +53,7 @@ def coverage_by_source(rows):
             report[cls][split]={"images":len(matching),"leaf_groups":len({r["group"] for r in matching})}
     return report
 
-def partition(rows):
+def partition(rows,allow_missing_unseen=False):
     rng=random.Random(SEED);splits={s:[] for s in ("train","validation","test")}
     groups={s:[] for s in splits}
     def add(s,rs,label,cls):
@@ -78,7 +78,7 @@ def partition(rows):
         # Do not turn very small groups into evidence of reliable rejection.
         if len(pool)<20:continue
         rng.shuffle(pool);unseen.extend((r["file"],cls) for r in pool[:100])
-    if not unseen:raise ValueError("No unseen disease challenge meeting 20-image floor")
+    if not unseen and not allow_missing_unseen:raise ValueError("No unseen disease challenge meeting 20-image floor")
     return splits,groups,unseen
 
 def main():
@@ -87,6 +87,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache",default="ml/data/tomato/cache")
     parser.add_argument("--out",default="ml/runs/tomato-reliability")
+    parser.add_argument("--known-only-if-unavailable",action="store_true",help="Allow restricted known-exclusion experiment; never counts as unseen validation")
     args=parser.parse_args()
     out=Path(args.out);out.mkdir(parents=True,exist_ok=False)
     base=f"{REPO}/resolve/{REVISION}"
@@ -98,18 +99,18 @@ def main():
     (out/"preflight.json").write_text(json.dumps(preflight,indent=2),encoding="utf-8")
     print("METADATA PREFLIGHT:",json.dumps(preflight),flush=True)
     # The same deterministic partition and floors must pass before a multi-GB download.
-    partition([dict(r,file=Path(r["path"])) for r in rows])
+    partition([dict(r,file=Path(r["path"])) for r in rows],args.known_only_if_unavailable)
     path=archive(REVISION,ARCHIVE_BYTES,ARCHIVE_SHA,Path(args.cache))
     with tempfile.TemporaryDirectory(prefix="tomato-reliability-") as tmp:
         clean,quality=extract_selected(path,rows,Path(tmp)/"images")
         postflight={"source_coverage":coverage_by_source(clean),"quality":quality}
         (out/"postflight.json").write_text(json.dumps(postflight,indent=2),encoding="utf-8")
         print("IMAGE AUDIT:",json.dumps(postflight),flush=True)
-        splits,groups,unseen=partition(clean)
+        splits,groups,unseen=partition(clean,args.known_only_if_unavailable)
         coverage={"source_revision":REVISION,"archive_sha256":ARCHIVE_SHA,"group_audit":audit,"quality":quality,
                   "counts":{s:dict(Counter(g)) for s,g in groups.items()},"unseen":dict(Counter(c for _,c in unseen)),
                   "unseen_withheld":[c for c in sorted(UNSEEN) if c not in {name for _,name in unseen}],
-                  "proxy_scope":"healthy potato only"}
+                  "proxy_scope":"healthy potato only","unseen_status":"SOURCE_CHALLENGE_AVAILABLE" if unseen else "NOT_EVALUATED_NO_ELIGIBLE_GROUPS"}
         (out/"coverage.json").write_text(json.dumps(coverage,indent=2))
         print("RELIABILITY COVERAGE:",json.dumps(coverage),flush=True)
         model=fit_model("mobilenet_v2",LABELS,splits,SimpleNamespace(weights="imagenet",epochs=10,fine_tune=3,batch=16))
@@ -121,21 +122,26 @@ def main():
         frozen={"policy":policy,"temperature":temp,"validation":summarize(vp,vy,groups["validation"],3,policy)}
         (out/"frozen_policy.json").write_text(json.dumps(frozen,indent=2))
         test,timing=predict_tflite(q,splits["test"]);ty=[y for _,y in splits["test"]]
-        unknown,_=predict_tflite(q,unseen)
         import numpy as np
-        tp=probabilities(test,temp);up=probabilities(unknown,temp)
+        tp=probabilities(test,temp)
+        up=probabilities(predict_tflite(q,unseen)[0],temp) if unseen else None
         baseline=evaluate(test,ty,LABELS,temp)
         for key in ("top3","accepted_accuracy","acceptance_rate","negative_false_acceptance"):baseline.pop(key,None)
         report={"status":"RESEARCH_ONLY_NOT_APPROVED","app_install_allowed":False,"labels":LABELS,
             "coverage":coverage,"frozen":frozen,"test_raw":baseline,
             "test_selective":summarize(tp,ty,groups["test"],3,policy),
-            "unseen_selective":summarize(up,[-1]*len(unseen),[c for _,c in unseen],3,policy),
-            "combined_selective":summarize(np.concatenate([tp,up]),ty+[-1]*len(unseen),groups["test"]+[c for _,c in unseen],3,policy),
+            "unseen_selective":summarize(up,[-1]*len(unseen),[c for _,c in unseen],3,policy) if unseen else None,
+            "combined_selective":summarize(np.concatenate([tp,up]),ty+[-1]*len(unseen),groups["test"]+[c for _,c in unseen],3,policy) if unseen else None,
+            "unseen_validation_complete":False,
             "model_sha256":digest(q),"int8_bytes":q.stat().st_size,"host_timing":timing,
             "limitations":["Reused PlantVillage source test; not independent field validation",
             "Only healthy potato is used as the other-crop proxy; no maize mismatch or nonplant performance established","Known exclusions are not additional supported diagnoses",
-            "Unseen challenge uses same source; not an open-world safety guarantee","No Zimbabwe field or expert approval",
+            "Unseen challenge is not evaluated if mapped source groups are unavailable; any same-source challenge is not an open-world safety guarantee","No Zimbabwe field or expert approval",
             "No weight redistribution; licence verification pending","Android contract not enabled"]}
         (out/"evaluation.json").write_text(json.dumps(report,indent=2))
+        candidate={"status":"RESEARCH_ONLY_NOT_APPROVED","app_install_allowed":False,"model":"model/int8.tflite","sha256":digest(q),"labels":LABELS,
+                   "input":{"shape":[1,160,160,3],"color":"RGB","real_range":[0,255],"resize":"bilinear_stretch","orientation":"EXIF corrected","dtype":"int8"},
+                   "output":{"kind":"logits","dtype":"int8","temperature":temp,"research_policy":policy}}
+        (out/"candidate_manifest.json").write_text(json.dumps(candidate,indent=2),encoding="utf-8")
         print(json.dumps(report,indent=2),flush=True)
 if __name__=="__main__":main()

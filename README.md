@@ -99,3 +99,5 @@ See [Stage 18](docs/stage18-education-packs.md). Operator-selected exact reviewe
 See [Stage 19](docs/stage19-reliability.md). Seven-output source benchmark, known exclusions, unseen challenge and strict validation-frozen abstention. No field approval or Android activation.
 
 Stage 19B repairs insufficient maize leaf-group coverage in the tomato benchmark. The other-crop exclusion proxy is healthy potato only; no change to production diagnosis authorization.
+
+Stage 19C separates known-exclusion training from missing unseen-disease evaluation and adds a local-only independent Zimbabwe field audit for maize, beans and tomato. See Stage 19 documentation. No real field dataset or diagnostic approval is implied.

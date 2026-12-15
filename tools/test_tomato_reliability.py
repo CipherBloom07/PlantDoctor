@@ -34,6 +34,7 @@ class TomatoReliabilityPartitionTests(unittest.TestCase):
     def test_unseen_floor_and_no_training(self):
         rows=[r for r in fixture() if r["class"] not in UNSEEN]
         with self.assertRaisesRegex(ValueError,"No unseen disease challenge"):partition(rows)
+        self.assertEqual(partition(rows,allow_missing_unseen=True)[2],[])
         rows=fixture()
         next(r for r in rows if r["class"] in UNSEEN)["original_split"]="train"
         with self.assertRaisesRegex(ValueError,"Unseen class leaked"):partition(rows)

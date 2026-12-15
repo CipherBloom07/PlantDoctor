@@ -24,7 +24,7 @@ jobs:
       - run: python -m pip install -r ml/requirements.txt
       - run: python -m unittest discover -s tools -p 'test_selective_policy.py'
       - run: python -m unittest discover -s tools -p 'test_tomato_reliability.py'
-      - run: python ml/tomato_reliability.py
+      - run: python ml/tomato_reliability.py --known-only-if-unavailable
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -35,5 +35,6 @@ jobs:
             ml/runs/tomato-reliability/coverage.json
             ml/runs/tomato-reliability/frozen_policy.json
             ml/runs/tomato-reliability/evaluation.json
+            ml/runs/tomato-reliability/candidate_manifest.json
           if-no-files-found: warn
           retention-days: 14
